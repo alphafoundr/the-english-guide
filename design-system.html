@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The English Guide — Design System & Font Platform Tokens</title>
+
+    <meta name="description" content="Official Design System and UI Token Specification for The English Guide platform, featuring Platform font hierarchy and the #9E0000 brand color spectrum.">
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        /* Design System Showcase Page Layout Styles */
+        .ds-body {
+            background-color: var(--color-gray-50);
+            color: var(--color-gray-900);
+            padding-top: var(--header-height);
+        }
+
+        .ds-hero {
+            background: linear-gradient(135deg, var(--color-gray-950) 0%, var(--color-gray-900) 50%, var(--color-brand-950) 100%);
+            color: white;
+            padding: 64px 0 80px 0;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .ds-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(158, 0, 0, 0.25) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+        }
+
+        .ds-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(158, 0, 0, 0.2);
+            border: 1px solid rgba(255, 173, 173, 0.3);
+            color: var(--color-brand-200);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .ds-hero-title {
+            font-family: var(--font-family-platform);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        .ds-hero-title span {
+            color: #FF7171;
+            background: linear-gradient(135deg, #FFADAD, #FF4D4D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .ds-hero-sub {
+            font-size: 1.25rem;
+            color: var(--color-gray-300);
+            max-width: 780px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .ds-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .ds-stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            padding: 16px 20px;
+            border-radius: 12px;
+        }
+
+        .ds-stat-num {
+            font-family: var(--font-family-platform);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-brand-200);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .ds-stat-label {
+            font-size: 0.875rem;
+            color: var(--color-gray-400);
+        }
+
+        .ds-section {
+            padding: 64px 0;
+            border-bottom: 1px solid var(--color-gray-200);
+        }
+
+        .ds-section-header {
+            margin-bottom: 40px;
+        }
+
+        .ds-section-kicker {
+            font-size: 0.8125rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-brand-600);
+            margin-bottom: 8px;
+        }
+
+        .ds-section-title {
+            font-family: var(--font-family-platform);
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--color-gray-900);
+            margin-bottom: 8px;
+        }
+
+        .ds-section-desc {
+            font-size: 1.0625rem;
+            color: var(--color-gray-600);
+            max-width: 720px;
+        }
+
+        /* Swatch Grid Styles */
+        .swatch-grid-12 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 16px;
+        }
+
+        .swatch-grid-5 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 16px;
+        }
+
+        .swatch-card {
+            background: white;
+            border: 1px solid var(--color-gray-200);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .swatch-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .swatch-color-box {
+            height: 100px;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 8px;
+        }
+
+        .swatch-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .swatch-details {
+            padding: 14px;
+        }
+
+        .swatch-step {
+            font-family: var(--font-family-platform);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--color-gray-900);
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .swatch-hex {
+            font-family: monospace;
+            font-size: 0.875rem;
+            color: var(--color-gray-600);
+            margin-bottom: 6px;
+        }
+
+        .swatch-var {
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--color-gray-500);
+            background: var(--color-gray-100);
+            padding: 4px 6px;
+            border-radius: 4px;
+            word-break: break-all;
+            display: block;
+        }
+
+        .swatch-base-tag {
+            background: var(--color-brand-600);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* Typography Showcase Table */
+        .ds-type-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border: 1px solid var(--color-gray-200);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .ds-type-table th {
+            background: var(--color-gray-100);
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: var(--color-gray-700);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--color-gray-200);
+        }
+
+        .ds-type-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--color-gray-200);
+            vertical-align: middle;
+        }
+
+        .ds-type-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .ds-token-tag {
+            font-family: monospace;
+            font-size: 0.8125rem;
+            color: var(--color-brand-600);
+            background: var(--color-brand-25);
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--color-brand-100);
+            display: inline-block;
+        }
+
+        .ds-type-specimen {
+            font-family: var(--font-family-platform);
+            color: var(--color-gray-900);
+        }
+
+        /* Interactive Font Sandbox */
+        .sandbox-box {
+            background: white;
+            border: 1px solid var(--color-gray-200);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sandbox-input {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 1.125rem;
+            border: 2px solid var(--color-gray-200);
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s ease;
+            margin-bottom: 20px;
+        }
+
+        .sandbox-input:focus {
+            border-color: var(--color-brand-600);
+            box-shadow: 0 0 0 4px rgba(158, 0, 0, 0.1);
+        }
+
+        /* Component Showcase Grid */
+        .comp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .comp-card {
+            background: white;
+            border: 1px solid var(--color-gray-200);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .comp-card-title {
+            font-family: var(--font-family-platform);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-gray-900);
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--color-gray-100);
+        }
+
+        .comp-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        /* Code Export Block */
+        .code-export-box {
+            background: var(--color-gray-950);
+            color: #F1F5F9;
+            border-radius: 16px;
+            padding: 24px;
+            font-family: monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            position: relative;
+            border: 1px solid var(--color-gray-800);
+        }
+
+        .copy-code-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--color-brand-600);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .copy-code-btn:hover {
+            background: var(--color-brand-700);
+        }
+
+        /* Toast Alert */
+        .ds-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--color-gray-900);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+            border-left: 4px solid var(--color-brand-600);
+        }
+
+        .ds-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .ds-nav-sticky {
+            position: sticky;
+            top: var(--header-height);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-gray-200);
+            z-index: 100;
+            padding: 12px 0;
+        }
+
+        .ds-nav-list {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            list-style: none;
+            padding-bottom: 4px;
+        }
+
+        .ds-nav-link {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-gray-600);
+            text-decoration: none;
+            white-space: nowrap;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .ds-nav-link:hover, .ds-nav-link.active {
+            color: var(--color-brand-600);
+            background: var(--color-brand-50);
+        }
+    </style>
+</head>
+<body class="ds-body">
+
+    <!-- SITE HEADER -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="brand-logo" aria-label="The English Guide Home">
+                <img src="The English Guide logo.svg" alt="The English Guide Logo">
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Main Platform</a></li>
+                    <li><a href="#brand-spectrum" class="nav-link">Brand Spectrum</a></li>
+                    <li><a href="#grays-spectrum" class="nav-link">Grays</a></li>
+                    <li><a href="#state-spectrums" class="nav-link">States</a></li>
+                    <li><a href="#font-platform" class="nav-link">Typography</a></li>
+                    <li><a href="#components" class="nav-link">Components</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="index.html" class="btn btn-primary" style="padding: 10px 18px; font-size: 14px;">Return to Site</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO HEADER -->
+    <section class="ds-hero">
+        <div class="container">
+            <div class="ds-badge">Official UI Architecture & Token Specification</div>
+            <h1 class="ds-hero-title">The English Guide <span>Design System</span></h1>
+            <p class="ds-hero-sub">
+                A unified design language engineered around the custom <strong>Platform Font Family</strong> and the signature <strong>#9E0000 Crimson Brand Identity</strong>. Complete with 12-step brand & gray scales, 5-step state spectra, responsive typography tokens, and accessible component standards.
+            </p>
+
+            <div class="ds-stats-grid">
+                <div class="ds-stat-card">
+                    <div class="ds-stat-num">#9E0000</div>
+                    <div class="ds-stat-label">Brand Base (Step 600)</div>
+                </div>
+                <div class="ds-stat-card">
+                    <div class="ds-stat-num">12 Steps</div>
+                    <div class="ds-stat-label">Brand Spectrum</div>
+                </div>
+                <div class="ds-stat-card">
+                    <div class="ds-stat-num">12 Steps</div>
+                    <div class="ds-stat-label">Grays Spectrum</div>
+                </div>
+                <div class="ds-stat-card">
+                    <div class="ds-stat-num">15 Steps</div>
+                    <div class="ds-stat-label">Error / Alert / Success</div>
+                </div>
+                <div class="ds-stat-card">
+                    <div class="ds-stat-num">Platform</div>
+                    <div class="ds-stat-label">Primary Font Platform</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STICKY QUICK NAV -->
+    <div class="ds-nav-sticky">
+        <div class="container">
+            <ul class="ds-nav-list">
+                <li><a href="#brand-spectrum" class="ds-nav-link active">Brand Color Spectrum (12)</a></li>
+                <li><a href="#grays-spectrum" class="ds-nav-link">Grays Spectrum (12)</a></li>
+                <li><a href="#state-spectrums" class="ds-nav-link">Error / Alert / Success Spectra (15)</a></li>
+                <li><a href="#font-platform" class="ds-nav-link">Font Platform & Scale (H1-H6)</a></li>
+                <li><a href="#components" class="ds-nav-link">UI Components Library</a></li>
+                <li><a href="#css-export" class="ds-nav-link">Export CSS Tokens</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINERS -->
+    <main class="container">
+
+        <!-- ==========================================================================
+             1. BRAND COLOR SPECTRUM (#9E0000 Base, 12 Steps)
+             ========================================================================== -->
+        <section class="ds-section" id="brand-spectrum">
+            <div class="ds-section-header">
+                <div class="ds-section-kicker">Core Identity</div>
+                <h2 class="ds-section-title">Brand Color Spectrum (12 Steps)</h2>
+                <p class="ds-section-desc">
+                    Calibrated color scale centered around base brand crimson <code>#9E0000</code> at step 600. Ranging from subtle surface tints (25) to high-contrast dark accents (950). Click any swatch to copy its CSS variable.
+                </p>
+            </div>
+
+            <div class="swatch-grid-12">
+                <!-- 25 -->
+                <div class="swatch-card" onclick="copyToken('--color-brand-25', '#FFF5F5')">
+                    <div class="swatch-color-box" style="background-color: var(--color-brand-25);">
+                        <span class="swatch-badge" style="background: white; color: var(--color-brand-900);">25</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Brand 25</div>
+                        <div class="swatch-hex">#FFF5F5</div>
+                        <code class="swatch-var">--color-brand-25</code>
+                    </div>
+                </div>
+
+                <!-- 50 -->
+                <div class="swatch-card" onclick="copyToken('--color-brand-50', '#FFEBEB')">
+                    <div class="swatch-color-box" style="background-color: var(--color-brand-50);">
+                        <span class="swatch-badge" style="background: white; color: var(--color-brand-900);">50</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Brand 50</div>
+                        <div class="swatch-hex">#FFEBEB</div>
+                        <code class="swatch-var">--color-brand-50</code>
+                    </div>
+                </div>
+
+                <!-- 100 -->
+                <div class="swatch-card" onclick="copyToken('--color-brand-100', '#FFD6D6')">
+                    <div class="swatch-color-box" style="background-color: var(--color-brand-100);">
+                        <span class="swatch-badge" style="background: white; color: var(--color-brand-900);">100</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Brand 100</div>
+                        <div class="swatch-hex">#FFD6D6</div>
+                        <code class="swatch-var">--color-brand-100</code>
+                    </div>
+                </div>
+
+                <!-- 200 -->
+                <div class="swatch-card" onclick="copyToken('--color-brand-200', '#FFADAD')">
+                    <div class="swatch-color-box" style="background-color: var(--color-brand-200);">
+                        <span class="swatch-badge" style="background: white; color: var(--color-brand-900);">200</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Brand 200</div>
+                        <div class="swatch-hex">#FFADAD</div>
+                        <code class="swatch-var">--color-brand-200</code>
+                    </div>
+                </div>
+
+                <!-- 300 -->
+                <div class="swatch-card" onclick="copyToken('--color-brand-300', '#F87171')">
+                    <div class="swatch-color-box" style="background-color: var(--color-brand-300);">
+                        <span class="swatch-badge" style="background: white; color: var(--color-brand-900);">300</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Brand 300</div>
+                        <div class="swatch-hex">#F87171</div>
+                        <code class="swatch-var">--color-brand-300</code>
+                    </div>
+                </div>
+
+                <!-- 400 -->
+                <div class="swatch-card" onclick="copyToken('--color-brand-400', '#DC2626')">
+                    <div class="swatch-color-box" style="background-color: var(--color-brand-400);">
+                        <span class="swatch-badge" style="background: white; color: var(--color-brand-950);">400</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Brand 400</div>
+                        <div class="swatch-hex">#DC2626</div>
+                        <code class="swatch-var">--color-brand-400</code>
+                    </div>
+                </div>
+
+                <!-- 500 -->
+                <div class="swatch-card" onclick="copyToken('--color-brand-500', '#B91C1C')">
+                    <div class="swatch-color-box" style="background-color: var(--color-brand-500);">
+                        <span class="swatch-badge" style="background: white; color: var(--color-brand-950);">500</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Brand 500</div>
+                        <div class="swatch-hex">#B91C1C</div>
+                        <code class="swatch-var">--color-brand-500</code>
+                    </div>
+                </div>
+
+                <!-- 600 BASE BRAND COLOR -->
+                <div class="swatch-card" style="border: 2px solid var(--color-brand-600);" onclick="copyToken('--color-brand-600', '#9E0000')">
+                    <div class="swatch-color-box" style="background-color: var(--color-brand-600);">
+                        <span class="swatch-badge swatch-base-tag">★ BASE BRAND</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Brand 600 <span class="swatch-base-tag">PRIMARY</span></div>
+                        <div class="swatch-hex" style="font-weight: 700; color: var(--color-brand-600);">#9E0000</div>
+                        <code class="swatch-var" style="background: var(--color-brand-50); color: var(--color-brand-700);">--color-brand-600</code>
+                    </div>
+                </div>
+
+                <!-- 700 -->
+                <div class="swatch-card" onclick="copyToken('--color-brand-700', '#7F0000')">
+                    <div class="swatch-color-box" style="background-color: var(--color-brand-700);">
+                        <span class="swatch-badge" style="background: rgba(255,255,255,0.2); color: white;">700</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Brand 700</div>
+                        <div class="swatch-hex">#7F0000</div>
+                        <code class="swatch-var">--color-brand-700</code>
+                    </div>
+                </div>
+
+                <!-- 800 -->
+                <div class="swatch-card" onclick="copyToken('--color-brand-800', '#630000')">
+                    <div class="swatch-color-box" style="background-color: var(--color-brand-800);">
+                        <span class="swatch-badge" style="background: rgba(255,255,255,0.2); color: white;">800</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Brand 800</div>
+                        <div class="swatch-hex">#630000</div>
+                        <code class="swatch-var">--color-brand-800</code>
+                    </div>
+                </div>
+
+                <!-- 900 -->
+                <div class="swatch-card" onclick="copyToken('--color-brand-900', '#470000')">
+                    <div class="swatch-color-box" style="background-color: var(--color-brand-900);">
+                        <span class="swatch-badge" style="background: rgba(255,255,255,0.2); color: white;">900</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Brand 900</div>
+                        <div class="swatch-hex">#470000</div>
+                        <code class="swatch-var">--color-brand-900</code>
+                    </div>
+                </div>
+
+                <!-- 950 -->
+                <div class="swatch-card" onclick="copyToken('--color-brand-950', '#2B0000')">
+                    <div class="swatch-color-box" style="background-color: var(--color-brand-950);">
+                        <span class="swatch-badge" style="background: rgba(255,255,255,0.2); color: white;">950</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Brand 950</div>
+                        <div class="swatch-hex">#2B0000</div>
+                        <code class="swatch-var">--color-brand-950</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==========================================================================
+             2. GRAYS SPECTRUM (12 Steps — Unified Hue = 0°)
+             ========================================================================== -->
+        <section class="ds-section" id="grays-spectrum">
+            <div class="ds-section-header">
+                <div class="ds-section-kicker">Neutrals & Layout</div>
+                <h2 class="ds-section-title">Harmonized Grays Spectrum (12 Steps — Hue = 0°)</h2>
+                <p class="ds-section-desc">
+                    Comprehensive warm neutral palette built with the exact same <strong>Hue (0°)</strong> as the primary brand red. Eliminates cool blue/navy undertones to create a cohesive, organic, and ultra-luxurious visual foundation from light surfaces (25–100) to deep dark footers (900–950).
+                </p>
+            </div>
+
+            <div class="swatch-grid-12">
+                <!-- 25 -->
+                <div class="swatch-card" onclick="copyToken('--color-gray-25', 'hsl(0, 10%, 99%)')">
+                    <div class="swatch-color-box" style="background-color: var(--color-gray-25); border-bottom: 1px solid var(--color-gray-200);">
+                        <span class="swatch-badge" style="background: var(--color-gray-200); color: var(--color-gray-900);">25</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Gray 25</div>
+                        <div class="swatch-hex">#FDFBFB</div>
+                        <code class="swatch-var">--color-gray-25</code>
+                    </div>
+                </div>
+
+                <!-- 50 -->
+                <div class="swatch-card" onclick="copyToken('--color-gray-50', 'hsl(0, 8%, 97%)')">
+                    <div class="swatch-color-box" style="background-color: var(--color-gray-50); border-bottom: 1px solid var(--color-gray-200);">
+                        <span class="swatch-badge" style="background: var(--color-gray-200); color: var(--color-gray-900);">50</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Gray 50</div>
+                        <div class="swatch-hex">#FAF8F8</div>
+                        <code class="swatch-var">--color-gray-50</code>
+                    </div>
+                </div>
+
+                <!-- 100 -->
+                <div class="swatch-card" onclick="copyToken('--color-gray-100', 'hsl(0, 6%, 94%)')">
+                    <div class="swatch-color-box" style="background-color: var(--color-gray-100);">
+                        <span class="swatch-badge" style="background: var(--color-gray-300); color: var(--color-gray-900);">100</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Gray 100</div>
+                        <div class="swatch-hex">#F3F0F0</div>
+                        <code class="swatch-var">--color-gray-100</code>
+                    </div>
+                </div>
+
+                <!-- 200 -->
+                <div class="swatch-card" onclick="copyToken('--color-gray-200', 'hsl(0, 5%, 88%)')">
+                    <div class="swatch-color-box" style="background-color: var(--color-gray-200);">
+                        <span class="swatch-badge" style="background: white; color: var(--color-gray-900);">200</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Gray 200</div>
+                        <div class="swatch-hex">#E3DFDF</div>
+                        <code class="swatch-var">--color-gray-200</code>
+                    </div>
+                </div>
+
+                <!-- 300 -->
+                <div class="swatch-card" onclick="copyToken('--color-gray-300', 'hsl(0, 5%, 78%)')">
+                    <div class="swatch-color-box" style="background-color: var(--color-gray-300);">
+                        <span class="swatch-badge" style="background: white; color: var(--color-gray-900);">300</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Gray 300</div>
+                        <div class="swatch-hex">#C9C4C4</div>
+                        <code class="swatch-var">--color-gray-300</code>
+                    </div>
+                </div>
+
+                <!-- 400 -->
+                <div class="swatch-card" onclick="copyToken('--color-gray-400', 'hsl(0, 4%, 62%)')">
+                    <div class="swatch-color-box" style="background-color: var(--color-gray-400);">
+                        <span class="swatch-badge" style="background: white; color: var(--color-gray-900);">400</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Gray 400</div>
+                        <div class="swatch-hex">#9F9A9A</div>
+                        <code class="swatch-var">--color-gray-400</code>
+                    </div>
+                </div>
+
+                <!-- 500 -->
+                <div class="swatch-card" onclick="copyToken('--color-gray-500', 'hsl(0, 4%, 48%)')">
+                    <div class="swatch-color-box" style="background-color: var(--color-gray-500);">
+                        <span class="swatch-badge" style="background: white; color: var(--color-gray-900);">500</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Gray 500</div>
+                        <div class="swatch-hex">#7C7878</div>
+                        <code class="swatch-var">--color-gray-500</code>
+                    </div>
+                </div>
+
+                <!-- 600 -->
+                <div class="swatch-card" onclick="copyToken('--color-gray-600', 'hsl(0, 5%, 36%)')">
+                    <div class="swatch-color-box" style="background-color: var(--color-gray-600);">
+                        <span class="swatch-badge" style="background: rgba(255,255,255,0.2); color: white;">600</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Gray 600</div>
+                        <div class="swatch-hex">#5D5959</div>
+                        <code class="swatch-var">--color-gray-600</code>
+                    </div>
+                </div>
+
+                <!-- 700 -->
+                <div class="swatch-card" onclick="copyToken('--color-gray-700', 'hsl(0, 6%, 26%)')">
+                    <div class="swatch-color-box" style="background-color: var(--color-gray-700);">
+                        <span class="swatch-badge" style="background: rgba(255,255,255,0.2); color: white;">700</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Gray 700</div>
+                        <div class="swatch-hex">#443F3F</div>
+                        <code class="swatch-var">--color-gray-700</code>
+                    </div>
+                </div>
+
+                <!-- 800 -->
+                <div class="swatch-card" onclick="copyToken('--color-gray-800', 'hsl(0, 8%, 18%)')">
+                    <div class="swatch-color-box" style="background-color: var(--color-gray-800);">
+                        <span class="swatch-badge" style="background: rgba(255,255,255,0.2); color: white;">800</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Gray 800</div>
+                        <div class="swatch-hex">#312A2A</div>
+                        <code class="swatch-var">--color-gray-800</code>
+                    </div>
+                </div>
+
+                <!-- 900 -->
+                <div class="swatch-card" onclick="copyToken('--color-gray-900', 'hsl(0, 10%, 11%)')">
+                    <div class="swatch-color-box" style="background-color: var(--color-gray-900);">
+                        <span class="swatch-badge" style="background: rgba(255,255,255,0.2); color: white;">900</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Gray 900</div>
+                        <div class="swatch-hex">#201A1A</div>
+                        <code class="swatch-var">--color-gray-900</code>
+                    </div>
+                </div>
+
+                <!-- 950 -->
+                <div class="swatch-card" onclick="copyToken('--color-gray-950', 'hsl(0, 12%, 6%)')">
+                    <div class="swatch-color-box" style="background-color: var(--color-gray-950);">
+                        <span class="swatch-badge" style="background: rgba(255,255,255,0.2); color: white;">950</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Gray 950</div>
+                        <div class="swatch-hex">#120E0E</div>
+                        <code class="swatch-var">--color-gray-950</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==========================================================================
+             3. STATE COLOR SPECTRUMS (5 Steps Each)
+             ========================================================================== -->
+        <section class="ds-section" id="state-spectrums">
+            <div class="ds-section-header">
+                <div class="ds-section-kicker">Feedback & Indicators</div>
+                <h2 class="ds-section-title">State Color Spectrums (5 Steps Each)</h2>
+                <p class="ds-section-desc">
+                    Targeted 5-step spectra for system messages, form validation, error handling, warnings, and success confirmations.
+                </p>
+            </div>
+
+            <!-- ERRORS SPECTRUM (5 steps) -->
+            <h3 style="font-family: var(--font-family-platform); font-size: 1.35rem; margin-bottom: 16px; color: var(--color-error-700); display: flex; align-items: center; gap: 8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Errors Spectrum (5 Steps)
+            </h3>
+            <div class="swatch-grid-5" style="margin-bottom: 40px;">
+                <!-- Error 100 -->
+                <div class="swatch-card" onclick="copyToken('--color-error-100', '#FEE2E2')">
+                    <div class="swatch-color-box" style="background-color: var(--color-error-100);">
+                        <span class="swatch-badge" style="background: white; color: #991B1B;">100</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Error 100 (Bg Fill)</div>
+                        <div class="swatch-hex">#FEE2E2</div>
+                        <code class="swatch-var">--color-error-100</code>
+                    </div>
+                </div>
+
+                <!-- Error 200 -->
+                <div class="swatch-card" onclick="copyToken('--color-error-200', '#FCA5A5')">
+                    <div class="swatch-color-box" style="background-color: var(--color-error-200);">
+                        <span class="swatch-badge" style="background: white; color: #991B1B;">200</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Error 200 (Border)</div>
+                        <div class="swatch-hex">#FCA5A5</div>
+                        <code class="swatch-var">--color-error-200</code>
+                    </div>
+                </div>
+
+                <!-- Error 300 -->
+                <div class="swatch-card" onclick="copyToken('--color-error-300', '#F87171')">
+                    <div class="swatch-color-box" style="background-color: var(--color-error-300);">
+                        <span class="swatch-badge" style="background: white; color: #991B1B;">300</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Error 300 (Subtle)</div>
+                        <div class="swatch-hex">#F87171</div>
+                        <code class="swatch-var">--color-error-300</code>
+                    </div>
+                </div>
+
+                <!-- Error 500 -->
+                <div class="swatch-card" onclick="copyToken('--color-error-500', '#EF4444')">
+                    <div class="swatch-color-box" style="background-color: var(--color-error-500);">
+                        <span class="swatch-badge" style="background: white; color: #7F1D1D;">500</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Error 500 (Primary)</div>
+                        <div class="swatch-hex">#EF4444</div>
+                        <code class="swatch-var">--color-error-500</code>
+                    </div>
+                </div>
+
+                <!-- Error 700 -->
+                <div class="swatch-card" onclick="copyToken('--color-error-700', '#991B1B')">
+                    <div class="swatch-color-box" style="background-color: var(--color-error-700);">
+                        <span class="swatch-badge" style="background: rgba(255,255,255,0.2); color: white;">700</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Error 700 (Dark Text)</div>
+                        <div class="swatch-hex">#991B1B</div>
+                        <code class="swatch-var">--color-error-700</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALERT SPECTRUM (5 steps) -->
+            <h3 style="font-family: var(--font-family-platform); font-size: 1.35rem; margin-bottom: 16px; color: var(--color-alert-700); display: flex; align-items: center; gap: 8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Alert / Warning Spectrum (5 Steps)
+            </h3>
+            <div class="swatch-grid-5" style="margin-bottom: 40px;">
+                <!-- Alert 100 -->
+                <div class="swatch-card" onclick="copyToken('--color-alert-100', '#FEF3C7')">
+                    <div class="swatch-color-box" style="background-color: var(--color-alert-100);">
+                        <span class="swatch-badge" style="background: white; color: #78350F;">100</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Alert 100 (Bg Fill)</div>
+                        <div class="swatch-hex">#FEF3C7</div>
+                        <code class="swatch-var">--color-alert-100</code>
+                    </div>
+                </div>
+
+                <!-- Alert 200 -->
+                <div class="swatch-card" onclick="copyToken('--color-alert-200', '#FDE68A')">
+                    <div class="swatch-color-box" style="background-color: var(--color-alert-200);">
+                        <span class="swatch-badge" style="background: white; color: #78350F;">200</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Alert 200 (Border)</div>
+                        <div class="swatch-hex">#FDE68A</div>
+                        <code class="swatch-var">--color-alert-200</code>
+                    </div>
+                </div>
+
+                <!-- Alert 300 -->
+                <div class="swatch-card" onclick="copyToken('--color-alert-300', '#FBBF24')">
+                    <div class="swatch-color-box" style="background-color: var(--color-alert-300);">
+                        <span class="swatch-badge" style="background: white; color: #78350F;">300</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Alert 300 (Accent)</div>
+                        <div class="swatch-hex">#FBBF24</div>
+                        <code class="swatch-var">--color-alert-300</code>
+                    </div>
+                </div>
+
+                <!-- Alert 500 -->
+                <div class="swatch-card" onclick="copyToken('--color-alert-500', '#F59E0B')">
+                    <div class="swatch-color-box" style="background-color: var(--color-alert-500);">
+                        <span class="swatch-badge" style="background: white; color: #78350F;">500</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Alert 500 (Primary)</div>
+                        <div class="swatch-hex">#F59E0B</div>
+                        <code class="swatch-var">--color-alert-500</code>
+                    </div>
+                </div>
+
+                <!-- Alert 700 -->
+                <div class="swatch-card" onclick="copyToken('--color-alert-700', '#B45309')">
+                    <div class="swatch-color-box" style="background-color: var(--color-alert-700);">
+                        <span class="swatch-badge" style="background: rgba(255,255,255,0.2); color: white;">700</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Alert 700 (Dark Text)</div>
+                        <div class="swatch-hex">#B45309</div>
+                        <code class="swatch-var">--color-alert-700</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUCCESS SPECTRUM (5 steps) -->
+            <h3 style="font-family: var(--font-family-platform); font-size: 1.35rem; margin-bottom: 16px; color: var(--color-success-700); display: flex; align-items: center; gap: 8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Success Spectrum (5 Steps)
+            </h3>
+            <div class="swatch-grid-5">
+                <!-- Success 100 -->
+                <div class="swatch-card" onclick="copyToken('--color-success-100', '#D1FAE5')">
+                    <div class="swatch-color-box" style="background-color: var(--color-success-100);">
+                        <span class="swatch-badge" style="background: white; color: #065F46;">100</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Success 100 (Bg Fill)</div>
+                        <div class="swatch-hex">#D1FAE5</div>
+                        <code class="swatch-var">--color-success-100</code>
+                    </div>
+                </div>
+
+                <!-- Success 200 -->
+                <div class="swatch-card" onclick="copyToken('--color-success-200', '#A7F3D0')">
+                    <div class="swatch-color-box" style="background-color: var(--color-success-200);">
+                        <span class="swatch-badge" style="background: white; color: #065F46;">200</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Success 200 (Border)</div>
+                        <div class="swatch-hex">#A7F3D0</div>
+                        <code class="swatch-var">--color-success-200</code>
+                    </div>
+                </div>
+
+                <!-- Success 300 -->
+                <div class="swatch-card" onclick="copyToken('--color-success-300', '#6EE7B7')">
+                    <div class="swatch-color-box" style="background-color: var(--color-success-300);">
+                        <span class="swatch-badge" style="background: white; color: #065F46;">300</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Success 300 (Accent)</div>
+                        <div class="swatch-hex">#6EE7B7</div>
+                        <code class="swatch-var">--color-success-300</code>
+                    </div>
+                </div>
+
+                <!-- Success 500 -->
+                <div class="swatch-card" onclick="copyToken('--color-success-500', '#10B981')">
+                    <div class="swatch-color-box" style="background-color: var(--color-success-500);">
+                        <span class="swatch-badge" style="background: white; color: #064E3B;">500</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Success 500 (Primary)</div>
+                        <div class="swatch-hex">#10B981</div>
+                        <code class="swatch-var">--color-success-500</code>
+                    </div>
+                </div>
+
+                <!-- Success 700 -->
+                <div class="swatch-card" onclick="copyToken('--color-success-700', '#047857')">
+                    <div class="swatch-color-box" style="background-color: var(--color-success-700);">
+                        <span class="swatch-badge" style="background: rgba(255,255,255,0.2); color: white;">700</span>
+                    </div>
+                    <div class="swatch-details">
+                        <div class="swatch-step">Success 700 (Dark Text)</div>
+                        <div class="swatch-hex">#047857</div>
+                        <code class="swatch-var">--color-success-700</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==========================================================================
+             4. FONT PLATFORM & TYPOGRAPHY SCALE (H1-H6, Body Scale)
+             ========================================================================== -->
+        <section class="ds-section" id="font-platform">
+            <div class="ds-section-header">
+                <div class="ds-section-kicker">Typography Engine</div>
+                <h2 class="ds-section-title">Font Platform & Typography Hierarchy</h2>
+                <p class="ds-section-desc">
+                    Engineered with the <strong>Platform</strong> custom font family loaded via local <code>@font-face</code>. Standardized heading tokens (H1–H6), body variants, letter spacing, and line heights.
+                </p>
+            </div>
+
+            <!-- INTERACTIVE TYPE SANDBOX -->
+            <div class="sandbox-box">
+                <h3 style="font-family: var(--font-family-platform); font-size: 1.125rem; font-weight: 700; margin-bottom: 12px; color: var(--color-gray-800);">
+                    Type Sandbox (Live Font Preview)
+                </h3>
+                <input type="text" id="type-sandbox-input" class="sandbox-input" value="Give Your Teen English Confidence & Speaking Fluency" placeholder="Type custom text to preview live...">
+
+                <div style="display: flex; gap: 20px; align-items: center;">
+                    <div style="font-family: var(--font-family-platform); font-weight: 300; font-size: 1.125rem;">
+                        Platform Light (300)
+                    </div>
+                    <div style="font-family: var(--font-family-platform); font-weight: 400; font-size: 1.125rem;">
+                        Platform Regular (400)
+                    </div>
+                    <div style="font-family: var(--font-family-platform); font-weight: 500; font-size: 1.125rem;">
+                        Platform Medium (500)
+                    </div>
+                    <div style="font-family: var(--font-family-platform); font-weight: 700; font-size: 1.125rem;">
+                        Platform Bold (700)
+                    </div>
+                </div>
+            </div>
+
+            <!-- TYPOGRAPHY SPECIMEN TABLE -->
+            <table class="ds-type-table">
+                <thead>
+                    <tr>
+                        <th style="width: 140px;">Element</th>
+                        <th style="width: 220px;">CSS Token</th>
+                        <th style="width: 160px;">Specs (Size / LH)</th>
+                        <th>Live Specimen Preview</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Heading 1</strong></td>
+                        <td><code class="ds-token-tag">--font-h1-size</code></td>
+                        <td>3.5rem (56px) / 1.1</td>
+                        <td>
+                            <h1 class="ds-type-specimen ds-preview-target">H1. Speak English with Ease</h1>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Heading 2</strong></td>
+                        <td><code class="ds-token-tag">--font-h2-size</code></td>
+                        <td>2.75rem (44px) / 1.15</td>
+                        <td>
+                            <h2 class="ds-type-specimen ds-preview-target">H2. Build Real Fluency Step-by-Step</h2>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Heading 3</strong></td>
+                        <td><code class="ds-token-tag">--font-h3-size</code></td>
+                        <td>2.25rem (36px) / 1.2</td>
+                        <td>
+                            <h3 class="ds-type-specimen ds-preview-target">H3. Interactive Topics Teenagers Enjoy</h3>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Heading 4</strong></td>
+                        <td><code class="ds-token-tag">--font-h4-size</code></td>
+                        <td>1.75rem (28px) / 1.25</td>
+                        <td>
+                            <h4 class="ds-type-specimen ds-preview-target">H4. Safe Small-Group Speaking Sessions</h4>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Heading 5</strong></td>
+                        <td><code class="ds-token-tag">--font-h5-size</code></td>
+                        <td>1.35rem (21.6px) / 1.3</td>
+                        <td>
+                            <h5 class="ds-type-specimen ds-preview-target">H5. Weekly Parent Oversight Reports</h5>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Heading 6</strong></td>
+                        <td><code class="ds-token-tag">--font-h6-size</code></td>
+                        <td>1.125rem (18px) / 1.4</td>
+                        <td>
+                            <h6 class="ds-type-specimen ds-preview-target">H6. Background-Checked Certified Tutors</h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Body Display</strong></td>
+                        <td><code class="ds-token-tag">--font-body-display-size</code></td>
+                        <td>1.25rem (20px) / 1.6</td>
+                        <td>
+                            <p class="text-body-display ds-preview-target" style="color: var(--color-gray-700);">A simplified coaching program designed to turn screen time into real-world fluency.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Body Large</strong></td>
+                        <td><code class="ds-token-tag">--font-body-lg-size</code></td>
+                        <td>1.125rem (18px) / 1.6</td>
+                        <td>
+                            <p class="text-body-lg ds-preview-target" style="color: var(--color-gray-700);">No dry grammar drills. We practice speaking through real-world conversation and interactive projects.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Body Base</strong></td>
+                        <td><code class="ds-token-tag">--font-body-md-size</code></td>
+                        <td>1.0rem (16px) / 1.6</td>
+                        <td>
+                            <p class="text-body-md ds-preview-target" style="color: var(--color-gray-600);">Standard body copy used for main descriptions, FAQs, and modal form text across the platform.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Body Small</strong></td>
+                        <td><code class="ds-token-tag">--font-body-sm-size</code></td>
+                        <td>0.875rem (14px) / 1.5</td>
+                        <td>
+                            <p class="text-body-sm ds-preview-target" style="color: var(--color-gray-500);">Secondary descriptions, helper text, and timestamp details in weekly parent updates.</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Caption XS</strong></td>
+                        <td><code class="ds-token-tag">--font-caption-xs-size</code></td>
+                        <td>0.75rem (12px) / 1.4</td>
+                        <td>
+                            <span class="text-caption-xs ds-preview-target" style="color: var(--color-gray-500);">100% Monitored & Encrypted Digital Environment</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Overline 2XS</strong></td>
+                        <td><code class="ds-token-tag">--font-overline-2xs-size</code></td>
+                        <td>0.6875rem (11px) / 1.4</td>
+                        <td>
+                            <span class="text-overline-2xs ds-preview-target" style="color: var(--color-brand-600);">FOR MIDDLE & HIGH SCHOOLERS AGES 12–18</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+        <!-- ==========================================================================
+             5. UI COMPONENT SHOWCASE (Buttons, Badges, Banners, Form Controls)
+             ========================================================================== -->
+        <section class="ds-section" id="components">
+            <div class="ds-section-header">
+                <div class="ds-section-kicker">Interactive UI Suite</div>
+                <h2 class="ds-section-title">Component Showcase</h2>
+                <p class="ds-section-desc">
+                    Pre-built accessible UI components constructed strictly using Design System CSS variables.
+                </p>
+            </div>
+
+            <div class="comp-grid">
+                <!-- BUTTON SYSTEM -->
+                <div class="comp-card">
+                    <h3 class="comp-card-title">Button System</h3>
+                    
+                    <div style="margin-bottom: 12px; font-size: 0.8125rem; font-weight: 700; color: var(--color-gray-500); text-transform: uppercase;">Primary & Secondary</div>
+                    <div class="comp-group">
+                        <button class="btn btn-primary">Primary (#9E0000)</button>
+                        <button class="btn btn-secondary">Secondary Gray</button>
+                    </div>
+
+                    <div style="margin-bottom: 12px; font-size: 0.8125rem; font-weight: 700; color: var(--color-gray-500); text-transform: uppercase;">State Actions</div>
+                    <div class="comp-group">
+                        <button class="btn" style="background: var(--color-error-500); color: white;">Error Action</button>
+                        <button class="btn" style="background: var(--color-alert-500); color: white;">Alert Action</button>
+                        <button class="btn" style="background: var(--color-success-500); color: white;">Success Action</button>
+                    </div>
+
+                    <div style="margin-bottom: 12px; font-size: 0.8125rem; font-weight: 700; color: var(--color-gray-500); text-transform: uppercase;">Outlines & Ghost</div>
+                    <div class="comp-group">
+                        <button class="btn" style="border: 2px solid var(--color-brand-600); color: var(--color-brand-600); background: transparent;">Brand Outline</button>
+                        <button class="btn" style="border: 2px solid var(--color-gray-300); color: var(--color-gray-700); background: transparent;">Gray Outline</button>
+                    </div>
+                </div>
+
+                <!-- BADGES & CHIPS -->
+                <div class="comp-card">
+                    <h3 class="comp-card-title">Badges & Status Indicators</h3>
+
+                    <div style="margin-bottom: 12px; font-size: 0.8125rem; font-weight: 700; color: var(--color-gray-500); text-transform: uppercase;">Status Chips</div>
+                    <div class="comp-group">
+                        <span style="background: var(--color-brand-50); color: var(--color-brand-700); border: 1px solid var(--color-brand-200); padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;">Brand Badge</span>
+                        <span style="background: var(--color-error-100); color: var(--color-error-700); border: 1px solid var(--color-error-200); padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;">Error Status</span>
+                        <span style="background: var(--color-alert-100); color: var(--color-alert-700); border: 1px solid var(--color-alert-200); padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;">Pending Review</span>
+                        <span style="background: var(--color-success-100); color: var(--color-success-700); border: 1px solid var(--color-success-200); padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;">Verified Active</span>
+                    </div>
+
+                    <div style="margin-bottom: 12px; font-size: 0.8125rem; font-weight: 700; color: var(--color-gray-500); text-transform: uppercase; margin-top: 20px;">Pill Tags with Dots</div>
+                    <div class="comp-group">
+                        <span style="display: inline-flex; align-items: center; gap: 6px; background: var(--color-gray-100); color: var(--color-gray-800); padding: 4px 12px; border-radius: 99px; font-size: 13px; font-weight: 600;">
+                            <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--color-brand-600);"></span> Active Placement
+                        </span>
+                        <span style="display: inline-flex; align-items: center; gap: 6px; background: var(--color-gray-100); color: var(--color-gray-800); padding: 4px 12px; border-radius: 99px; font-size: 13px; font-weight: 600;">
+                            <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--color-success-500);"></span> Online Now
+                        </span>
+                    </div>
+                </div>
+
+                <!-- ALERT BANNERS -->
+                <div class="comp-card" style="grid-column: span 1 / -1;">
+                    <h3 class="comp-card-title">Feedback Banners & Notifications</h3>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+                        <!-- Brand Banner -->
+                        <div style="background: var(--color-brand-25); border: 1px solid var(--color-brand-200); border-left: 4px solid var(--color-brand-600); padding: 16px; border-radius: 10px; color: var(--color-brand-950);">
+                            <strong style="display: block; font-family: var(--font-family-platform); color: var(--color-brand-800); margin-bottom: 4px;">Brand Announcement</strong>
+                            Special 3-Month English Fluency Offer now open for Middle & High Schoolers.
+                        </div>
+
+                        <!-- Error Banner -->
+                        <div style="background: var(--color-error-100); border: 1px solid var(--color-error-200); border-left: 4px solid var(--color-error-500); padding: 16px; border-radius: 10px; color: var(--color-error-700);">
+                            <strong style="display: block; font-family: var(--font-family-platform); color: var(--color-error-700); margin-bottom: 4px;">Form Validation Error</strong>
+                            Please enter a valid phone number with country code.
+                        </div>
+
+                        <!-- Alert Banner -->
+                        <div style="background: var(--color-alert-100); border: 1px solid var(--color-alert-200); border-left: 4px solid var(--color-alert-500); padding: 16px; border-radius: 10px; color: var(--color-alert-700);">
+                            <strong style="display: block; font-family: var(--font-family-platform); color: var(--color-alert-700); margin-bottom: 4px;">Limited Availability</strong>
+                            Only 4 free trial slots remaining for this week's cohort.
+                        </div>
+
+                        <!-- Success Banner -->
+                        <div style="background: var(--color-success-100); border: 1px solid var(--color-success-200); border-left: 4px solid var(--color-success-500); padding: 16px; border-radius: 10px; color: var(--color-success-700);">
+                            <strong style="display: block; font-family: var(--font-family-platform); color: var(--color-success-700); margin-bottom: 4px;">Booking Confirmed!</strong>
+                            Your free placement session details have been sent to your email.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==========================================================================
+             6. CSS VARIABLE EXPORTER
+             ========================================================================== -->
+        <section class="ds-section" id="css-export" style="border-bottom: none;">
+            <div class="ds-section-header">
+                <div class="ds-section-kicker">Developer Integration</div>
+                <h2 class="ds-section-title">CSS Variables Exporter</h2>
+                <p class="ds-section-desc">
+                    Copy the complete Design System <code>:root</code> tokens for instant drop-in integration into any project or web application.
+                </p>
+            </div>
+
+            <div class="code-export-box">
+                <button class="copy-code-btn" onclick="copyFullCSS()">Copy All CSS Tokens</button>
+<pre id="css-code-block">:root {
+    /* BRAND COLOR SPECTRUM (12 Steps — Base #9E0000) */
+    --color-brand-25:  #FFF5F5;
+    --color-brand-50:  #FFEBEB;
+    --color-brand-100: #FFD6D6;
+    --color-brand-200: #FFADAD;
+    --color-brand-300: #F87171;
+    --color-brand-400: #DC2626;
+    --color-brand-500: #B91C1C;
+    --color-brand-600: #9E0000; /* CORE BASE BRAND */
+    --color-brand-700: #7F0000;
+    --color-brand-800: #630000;
+    --color-brand-900: #470000;
+    --color-brand-950: #2B0000;
+
+    /* GRAYS SPECTRUM (12 Steps) */
+    --color-gray-25:  #FCFCFD;
+    --color-gray-50:  #F8FAFC;
+    --color-gray-100: #F1F5F9;
+    --color-gray-200: #E2E8F0;
+    --color-gray-300: #CBD5E1;
+    --color-gray-400: #94A3B8;
+    --color-gray-500: #64748B;
+    --color-gray-600: #475569;
+    --color-gray-700: #334155;
+    --color-gray-800: #1E293B;
+    --color-gray-900: #0F172A;
+    --color-gray-950: #080C15;
+
+    /* ERRORS SPECTRUM (5 Steps) */
+    --color-error-100: #FEE2E2;
+    --color-error-200: #FCA5A5;
+    --color-error-300: #F87171;
+    --color-error-500: #EF4444;
+    --color-error-700: #991B1B;
+
+    /* ALERT SPECTRUM (5 Steps) */
+    --color-alert-100: #FEF3C7;
+    --color-alert-200: #FDE68A;
+    --color-alert-300: #FBBF24;
+    --color-alert-500: #F59E0B;
+    --color-alert-700: #B45309;
+
+    /* SUCCESS SPECTRUM (5 Steps) */
+    --color-success-100: #D1FAE5;
+    --color-success-200: #A7F3D0;
+    --color-success-300: #6EE7B7;
+    --color-success-500: #10B981;
+    --color-success-700: #047857;
+
+    /* FONT PLATFORM TOKENS */
+    --font-family-platform: 'Platform', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-h1-size: clamp(2.25rem, 5vw, 3.5rem);
+    --font-h2-size: clamp(1.85rem, 3.8vw, 2.75rem);
+    --font-h3-size: clamp(1.5rem, 3vw, 2.25rem);
+    --font-h4-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    --font-h5-size: 1.35rem;
+    --font-h6-size: 1.125rem;
+}</pre>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="ds-toast" class="ds-toast">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFADAD" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        <span id="toast-message">Copied token to clipboard!</span>
+    </div>
+
+    <!-- JAVASCRIPT ENGINE -->
+    <script>
+        // Copy Token Variable to Clipboard
+        function copyToken(varName, hexCode) {
+            const textToCopy = `var(${varName}); /* ${hexCode} */`;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                showToast(`Copied ${varName} (${hexCode})`);
+            }).catch(err => {
+                showToast(`Token: ${varName}`);
+            });
+        }
+
+        // Copy Full CSS Block
+        function copyFullCSS() {
+            const codeText = document.getElementById('css-code-block').innerText;
+            navigator.clipboard.writeText(codeText).then(() => {
+                showToast('All CSS Design System Tokens copied to clipboard!');
+            });
+        }
+
+        // Toast Helper
+        function showToast(message) {
+            const toast = document.getElementById('ds-toast');
+            const msgSpan = document.getElementById('toast-message');
+            msgSpan.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Live Font Sandbox Listener
+        const sandboxInput = document.getElementById('type-sandbox-input');
+        const previewTargets = document.querySelectorAll('.ds-preview-target');
+
+        sandboxInput.addEventListener('input', (e) => {
+            const val = e.target.value || 'Give Your Teen English Confidence';
+            previewTargets.forEach(el => {
+                // preserve prefix if needed or replace text cleanly
+                if (el.tagName === 'H1') el.textContent = `H1. ${val}`;
+                else if (el.tagName === 'H2') el.textContent = `H2. ${val}`;
+                else if (el.tagName === 'H3') el.textContent = `H3. ${val}`;
+                else if (el.tagName === 'H4') el.textContent = `H4. ${val}`;
+                else if (el.tagName === 'H5') el.textContent = `H5. ${val}`;
+                else if (el.tagName === 'H6') el.textContent = `H6. ${val}`;
+                else el.textContent = val;
+            });
+        });
+    </script>
+</body>
+</html>

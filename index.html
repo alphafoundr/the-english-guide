@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The English Guide — تعلم الإنجليزية بثقة وسهولة</title>
+
+    <!-- Security & Privacy Meta Tags -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="برنامج مبسط ومصمم لمساعدتك على بناء طلاقتك في المحادثة باللغة الإنجليزية بأسلوب ممتع، سلس وبدون أي تعقيد.">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ==========================================================================
+         HEADER / NAVBAR
+         ========================================================================== -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="#" class="brand-logo" aria-label="The English Guide الرئيسية">
+                <img src="The English Guide logo.svg" alt="The English Guide Logo">
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#methodology" class="nav-link" data-i18n="navMethodology">منهجية التعلم</a></li>
+                    <li><a href="#teen-topics" class="nav-link" data-i18n="navTeenTopics">مواضيع المنهج</a></li>
+                    <li><a href="#parent-oversight" class="nav-link" data-i18n="navProgress">متابعة التطور</a></li>
+                    <li><a href="#safety" class="nav-link" data-i18n="navSafety">الأمان والمعلمون</a></li>
+                    <li><a href="#pricing" class="nav-link" data-i18n="navPricing">الأسعار والعروض</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button class="lang-btn" id="lang-toggle-btn" aria-label="تغيير اللغة">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span id="lang-text">English</span>
+                </button>
+                <button class="btn btn-primary open-booking-modal" data-i18n="navBookTrial">احجز تقييمك المجاني</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         HERO SECTION (ENGRAVED PATTERN + FADING EDGES + VIDEO)
+         ========================================================================== -->
+    <section class="hero-section">
+        <!-- Engraved Pattern Layer with radial fade mask -->
+        <div class="hero-pattern-bg" aria-hidden="true"></div>
+
+        <div class="container hero-container">
+            <h1 class="hero-title" data-i18n="heroTitle">
+                تكلّم الإنجليزية بثقة وسهولة، <span>خطوة بخطوة</span>
+            </h1>
+
+            <p class="hero-subheadline" data-i18n="heroSubtitle">
+                برنامج مبسط ومصمم لمساعدتك على بناء طلاقتك في المحادثة بأسلوب ممتع، سلس وبدون أي تعقيد.
+            </p>
+
+            <div class="hero-trust-bar">
+                <div class="trust-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-i18n="trustStat1">98% نسبة رضا المتعلمين وأولياء الأمور</span>
+                </div>
+                <div class="trust-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-i18n="trustStat2">مسار تعلم مبسط وفق معايير عالمية</span>
+                </div>
+                <div class="trust-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span data-i18n="trustStat3">معلمون ومرافقون مفحوصون وموثوقون</span>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <button class="btn btn-primary open-booking-modal" data-i18n="heroCta">احجز حصتك التجريبية والتقييم المجاني</button>
+                <a href="#pricing" class="btn btn-secondary">عرض برنامج 3 أشهر</a>
+            </div>
+
+            <!-- HERO VIDEO CONTAINER (Positioned directly under selling proposition / title) -->
+            <div class="hero-video-wrapper" id="hero-video-trigger" role="button" aria-label="مشاهدة فيديو التقديم">
+                <!-- High Quality Poster Image -->
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1400&auto=format&fit=crop" alt="طلاب في جلسة تعليمية تفاعلية وممتعة" class="hero-video-poster">
+                
+                <div class="hero-video-overlay">
+                    <div class="play-btn-pulse">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </div>
+                    <div class="video-caption" data-i18n="heroVideoCaption">شاهد كيف تبدأ التحدث بالإنجليزية بكل أريحية وثقة</div>
+                </div>
+
+                <div class="video-tag">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span data-i18n="heroVideoTag">بيئة تعليمية آمنة ومرافقون معتمدون 100%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 2: PROBLEM & EMPATHY AGITATION
+         ========================================================================== -->
+    <section class="section section-light" id="problem">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-kicker" data-i18n="problemKicker">التحدي في التعلم</div>
+                <h2 class="section-title" data-i18n="problemTitle">لماذا لا تمنحنا الطرق التقليدية القدرة على التحدث بطلاقة؟</h2>
+                <p class="section-subtitle" data-i18n="problemSub">يقضي الكثيرون سنوات في حفظ القواعد الجافة، لكنهم يحتاجون لتطبيق عملي وسلس لتبدؤوا في التحدث بطبيعية.</p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    </div>
+                    <h3 class="problem-title">التركيز المفرط على حفظ القواعد</h3>
+                    <p class="problem-desc">التركيز الدائم على الامتحانات التحريرية يغفل جانب المحادثة والتواصل الواقعي الذي نحتاجه في الحياة اليومية والعمل.</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3 class="problem-title">حاجز التردد والمجموعات الكبيرة</h3>
+                    <p class="problem-desc">في الفصول المزدحمة يقل وقت التحدث الفردي، مما يجعل المتعلم يتردد في المشاركة أو الخوف من ارتكاب الأخطاء.</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <h3 class="problem-title">غياب التطبيق الممتع والعملي</h3>
+                    <p class="problem-desc">دون ممارسة تفاعلية في مواضيع قريبة من اهتماماتك، يصبح التعلم عبئاً بدلاً من تجربة ممتعة ومحفزة.</p>
+                </div>
+            </div>
+
+            <!-- Comparison Box -->
+            <div class="comparison-box">
+                <div class="comparison-column traditional">
+                    <h4>التعليم التقليدي والدروس الجافة</h4>
+                    <ul class="comparison-list">
+                        <li class="comparison-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-error-500)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                            <span>مناهج قديمة تركز على الحفظ فقط دون التحدث.</span>
+                        </li>
+                        <li class="comparison-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-error-500)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                            <span>أقل من دقيقتين كمعدل حديث فردي في الحصة.</span>
+                        </li>
+                        <li class="comparison-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-error-500)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                            <span>غياب المتابعة المستمرة لخطوات التطور.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="comparison-column our-way">
+                    <h4>نهج "The English Guide" المبسط</h4>
+                    <ul class="comparison-list">
+                        <li class="comparison-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-success-500)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>مواضيع تفاعلية وعصرية تناسب اهتماماتك.</span>
+                        </li>
+                        <li class="comparison-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-success-500)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>80%+ من وقت الحصة مخصص لممارسة المحادثة.</span>
+                        </li>
+                        <li class="comparison-item">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-success-500)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>تقارير متابعة أسبوعية دقيقة وشفافة.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 3: 3-STEP METHODOLOGY & CEFR ROADMAP
+         ========================================================================== -->
+    <section class="section" id="methodology">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-kicker" data-i18n="methodKicker">The 3-Pillar Solution</div>
+                <h2 class="section-title" data-i18n="methodTitle">How The English Guide Builds Fast Fluency</h2>
+            </div>
+
+            <div class="method-grid">
+                <div class="method-card">
+                    <div class="method-step-num">01</div>
+                    <h3 data-i18n="method1Title">1. Modern Teen-First Topics</h3>
+                    <p data-i18n="method1Desc">No dry grammar drills. We teach through topics teens actually care about — gaming, technology, pop media, and global trends.</p>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-step-num">02</div>
+                    <h3 data-i18n="method2Title">2. Safe Small-Group Speaking</h3>
+                    <p data-i18n="method2Desc">Interactive 1-on-1 or small groups of 3-4 peers. Zero judgment environment designed to eliminate shyness from Day 1.</p>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-step-num">03</div>
+                    <h3 data-i18n="method3Title">3. Structured CEFR Roadmap</h3>
+                    <p data-i18n="method3Desc">Mapped to international standards (A1 to C1). Clear milestones so parents see quantifiable academic progress.</p>
+                </div>
+            </div>
+
+            <!-- CEFR Roadmap -->
+            <div class="cefr-roadmap">
+                <div class="cefr-title">International CEFR Level Progression for Teenagers</div>
+                <div class="cefr-steps">
+                    <div class="cefr-step active">
+                        <span class="cefr-badge">LEVEL A1</span>
+                        <div class="cefr-name">Shy Beginner</div>
+                        <div class="cefr-desc">Basic phrases, introductions & essential daily vocabulary.</div>
+                    </div>
+                    <div class="cefr-step active">
+                        <span class="cefr-badge">LEVEL A2</span>
+                        <div class="cefr-name">Active Speaker</div>
+                        <div class="cefr-desc">Expressing opinions, describing events & gaming/tech topics.</div>
+                    </div>
+                    <div class="cefr-step">
+                        <span class="cefr-badge">LEVEL B1</span>
+                        <div class="cefr-name">Confident Communicator</div>
+                        <div class="cefr-desc">Fluid conversations, school presentations & debate readiness.</div>
+                    </div>
+                    <div class="cefr-step">
+                        <span class="cefr-badge">LEVEL B2/C1</span>
+                        <div class="cefr-name">Global Scholar</div>
+                        <div class="cefr-desc">University readiness, IELTS/TOEFL foundation & accent mastery.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 4: TEEN "COOL FACTOR" INTERACTIVE SHOWCASE
+         ========================================================================== -->
+    <section class="section section-light" id="teen-topics">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="topicTitle">Built for Teens. Loved by Teens.</h2>
+                <p class="section-subtitle" data-i18n="topicSub">Explore the modern curriculum categories keeping students engaged week after week.</p>
+            </div>
+
+            <div class="teen-topics-wrapper">
+                <div class="topic-nav">
+                    <button class="topic-btn active" data-topic="gaming">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
+                        <span>Esports & Gaming</span>
+                    </button>
+                    <button class="topic-btn" data-topic="tech">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/></svg>
+                        <span>AI & Future Tech</span>
+                    </button>
+                    <button class="topic-btn" data-topic="culture">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                        <span>Global Culture</span>
+                    </button>
+                </div>
+
+                <div class="topic-content-card">
+                    <span class="topic-tag">INTERACTIVE LESSON MODULE</span>
+                    <h3 class="topic-title" id="topic-display-title">Esports & Gaming Culture</h3>
+                    <p class="topic-desc" id="topic-display-desc">Learn strategy vocabulary, team communication, and streaming phraseology through popular games.</p>
+                    <div class="topic-sample-box">
+                        <strong>Sample Speaking Prompt:</strong>
+                        <div id="topic-display-sample">"Let's coordinate our strategy before the next round!"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 5: PARENT OVERSIGHT & PROGRESS REPORT PREVIEW
+         ========================================================================== -->
+    <section class="section" id="parent-oversight">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="parentReportTitle">Complete Oversight Without Micro-Managing</h2>
+                <p class="section-subtitle" data-i18n="parentReportSub">Receive automated weekly progress reports straight to your phone with vocabulary expansion and speaking fluency metrics.</p>
+            </div>
+
+            <!-- Report Card Interactive Mockup -->
+            <div class="report-card-preview">
+                <div class="report-header">
+                    <div class="student-info">
+                        <div class="student-avatar">AS</div>
+                        <div>
+                            <div class="student-name">Adam S. (14 yrs)</div>
+                            <div class="student-meta">Grade 9 • Beginner A1 Progression</div>
+                        </div>
+                    </div>
+                    <div class="report-badge">WEEK 4 REPORT • CEFR ON TRACK</div>
+                </div>
+
+                <div class="report-stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-value">92%</div>
+                        <div class="stat-label">Speaking Confidence Score</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">+48</div>
+                        <div class="stat-label">New Vocab Words Mastered</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Session Attendance & Punctuality</div>
+                    </div>
+                </div>
+
+                <div class="teacher-notes-box">
+                    <strong>Teacher Feedback Note:</strong>
+                    "Adam has overcome his initial hesitation in group discussions. He led today's presentation on artificial intelligence with clear pronunciation and natural sentence structure!"
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 6: TEACHER CREDENTIALS & SECURITY ENGINE
+         ========================================================================== -->
+    <section class="section section-dark" id="safety">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="safetyTitle">100% Verified, Certified & Monitored</h2>
+                <p class="section-subtitle" data-i18n="safetySub">Your teenager's safety and privacy are our top priority.</p>
+            </div>
+
+            <div class="security-grid">
+                <div class="security-card">
+                    <div class="security-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Background Checked Tutors</h3>
+                    <p>Every instructor undergoes rigorous identity verification, criminal background checks, and ESL certification audits.</p>
+                </div>
+
+                <div class="security-card">
+                    <div class="security-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                    </div>
+                    <h3>Monitored Classrooms</h3>
+                    <p>100% of live online sessions are recorded, monitored, and encrypted to ensure a safe, zero-tolerance environment.</p>
+                </div>
+
+                <div class="security-card">
+                    <div class="security-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <h3>Bank-Grade Data Privacy</h3>
+                    <p>Built with enterprise security standards. Student data is encrypted and never shared or sold to third parties.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 7: PRICING (SINGLE 3-MONTH OFFER CARD)
+         ========================================================================== -->
+    <section class="section section-light" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-kicker" data-i18n="pricingKicker">Exclusive 3-Month Offer</div>
+                <h2 class="section-title" data-i18n="pricingTitle">The Teen Fluency 3-Month Program</h2>
+                <p class="section-subtitle" data-i18n="pricingSub">Comprehensive coaching designed to take your child from beginner to confident speaker.</p>
+            </div>
+
+            <div class="pricing-wrapper">
+                <div class="pricing-card">
+                    <div class="pricing-ribbon">POPULAR CHOICE</div>
+
+                    <div class="pricing-header">
+                        <div class="pricing-title">3-Month Fluency Accelerator</div>
+                        <div class="pricing-subtitle">Ideal for Middle & High Schoolers starting from scratch</div>
+                    </div>
+
+                    <div class="pricing-price-box">
+                        <div class="pricing-amount">
+                            <span class="pricing-currency">$</span>299
+                        </div>
+                        <div class="pricing-period">Full 3-Month All-Inclusive Package</div>
+                        <div class="pricing-breakdown" data-i18n="pricingPerLesson">Just ~$12 per session (vs. $45+ private local tutors)</div>
+                    </div>
+
+                    <ul class="pricing-features">
+                        <li class="pricing-feature">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span><strong>24 Live Speaking Sessions</strong> (2 Classes per week with certified ESL tutors)</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span><strong>Small Groups (Max 4 Students)</strong> or 1-on-1 personalized attention</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span><strong>Weekly Parent Oversight Dashboard</strong> & Progress Reports</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span><strong>Full CEFR Level Advancement Guarantee</strong> (A1 to A2/B1 transition)</span>
+                        </li>
+                        <li class="pricing-feature">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span><strong>24/7 Access to Teen Practice Hub</strong> & Gamified Learning Exercises</span>
+                        </li>
+                    </ul>
+
+                    <button class="btn btn-primary open-booking-modal" style="width: 100%; padding: 16px; font-size: 1.1rem;" data-i18n="pricingCta">
+                        Claim 3-Month Offer & Book Free Trial
+                    </button>
+
+                    <div class="pricing-guarantee">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                        <span data-i18n="pricingGuarantee">100% Risk-Free 14-Day Money-Back Guarantee</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 8: FAQ ACCORDION
+         ========================================================================== -->
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="faqTitle">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-wrapper">
+                <div class="faq-item active">
+                    <button class="faq-question">
+                        <span>What if my teenager refuses to attend or gets bored?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        Unlike traditional school classes, our curriculum is built around teen culture (Esports, AI, gaming, and global trends). 94% of students report looking forward to their weekly sessions because they talk about topics they love with peers their age.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is this suitable for a complete beginner (A1 Level)?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        Yes! We specialize in beginner teenagers. During your free 15-minute placement evaluation, our academic advisor assesses your child's starting point so they are placed in a group with peers at the exact same level.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How do I track my child's progress as a parent?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        You will receive an automated weekly progress report straight to your email or WhatsApp, detailing attendance, vocabulary acquired, speaking confidence metrics, and personalized notes from the teacher.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What are the safety standards for online tutors?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        All teachers are background-checked, certified ESL educators specialized in teenager pedagogy. All sessions are 100% recorded and monitored for student safety and quality assurance.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         FOOTER
+         ========================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="The English Guide logo full white.svg" alt="The English Guide" style="height: 36px;">
+                    <p>Empowering middle and high school students with real-world English speaking confidence through modern micro-learning and certified mentorship.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Program</h5>
+                    <ul>
+                        <li><a href="#methodology">Methodology</a></li>
+                        <li><a href="#teen-topics">Teen Topics</a></li>
+                        <li><a href="#pricing">3-Month Package</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Parent Oversight</h5>
+                    <ul>
+                        <li><a href="#parent-oversight">Weekly Report Cards</a></li>
+                        <li><a href="#safety">Safety Standards</a></li>
+                        <li><a href="#faq">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h5>Contact & Support</h5>
+                    <ul>
+                        <li><a href="mailto:support@theenglishguide.com">support@theenglishguide.com</a></li>
+                        <li><a href="#" class="open-booking-modal">Book Placement</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 The English Guide. All rights reserved.</div>
+                <div>Privacy Policy • Terms of Service • Security Overview</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         MODALS (BOOKING & VIDEO MODAL)
+         ========================================================================== -->
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="booking-modal">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="close-booking-modal" aria-label="Close Modal">&times;</button>
+            <h3 class="modal-title" data-i18n="modalTitle">Book Free Placement & Trial Lesson</h3>
+            <p class="modal-subtitle" data-i18n="modalSub">Fill out the quick form below. Our academic advisor will contact you to schedule your teen's 15-minute live assessment.</p>
+
+            <form id="trial-booking-form">
+                <div class="form-group">
+                    <label class="form-label" for="input-parent-name">Parent Name</label>
+                    <input type="text" id="input-parent-name" class="form-input" placeholder="e.g. Sarah Al-Mansoor" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="input-phone">Phone / WhatsApp Number</label>
+                    <input type="tel" id="input-phone" class="form-input" placeholder="e.g. +971 50 123 4567" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="input-email">Email Address</label>
+                    <input type="email" id="input-email" class="form-input" placeholder="e.g. parent@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="input-teen-age">Teenager's Age / Grade</label>
+                    <select id="input-teen-age" class="form-select" required>
+                        <option value="12-14">12–14 years (Middle School / Grade 7-9)</option>
+                        <option value="15-18">15–18 years (High School / Grade 10-12)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;" data-i18n="formSubmit">
+                    Confirm Booking Request
+                </button>
+
+                <div id="form-feedback-message" style="margin-top: 14px; font-size: 0.9rem; text-align: center; display: none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Video Player Modal -->
+    <div class="modal-overlay" id="video-modal">
+        <div class="modal-card video-modal-card">
+            <button class="modal-close-btn" id="close-video-modal" aria-label="Close Video">&times;</button>
+            <video id="modal-video-element" controls style="width: 100%; height: 100%; object-fit: cover;">
+                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
