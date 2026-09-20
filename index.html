@@ -2,582 +2,683 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The English Guide — تعلم الإنجليزية بثقة وسهولة</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title data-i18n="meta.title">The English Guide — تعلم الإنجليزية بثقة وسهولة</title>
 
-    <!-- Security & Privacy Meta Tags -->
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="description" content="برنامج مبسط ومصمم لمساعدتك على بناء طلاقتك في المحادثة باللغة الإنجليزية بأسلوب ممتع، سلس وبدون أي تعقيد.">
+    <meta name="theme-color" content="#9E0000">
+    <meta name="description" data-i18n="meta.description" content="برنامج محادثة مبسط يساعدك على التحدث بالإنجليزية بثقة، خطوة بخطوة.">
 
-    <!-- Stylesheets -->
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- ==========================================================================
-         HEADER / NAVBAR
-         ========================================================================== -->
-    <header class="site-header">
+    <!-- ======================================================================
+         HEADER
+         ====================================================================== -->
+    <header class="site-header" id="site-header">
         <div class="container header-container">
-            <a href="#" class="brand-logo" aria-label="The English Guide الرئيسية">
-                <img src="The English Guide logo.svg" alt="The English Guide Logo">
+            <a href="#" class="brand-logo" data-i18n-attr="aria-label:nav.home" aria-label="The English Guide — الرئيسية">
+                <img src="The English Guide logo.svg" alt="The English Guide">
             </a>
 
-            <nav>
+            <nav class="desktop-nav" data-i18n-attr="aria-label:nav.main" aria-label="التنقل الرئيسي">
                 <ul class="nav-links">
-                    <li><a href="#methodology" class="nav-link" data-i18n="navMethodology">منهجية التعلم</a></li>
-                    <li><a href="#teen-topics" class="nav-link" data-i18n="navTeenTopics">مواضيع المنهج</a></li>
-                    <li><a href="#parent-oversight" class="nav-link" data-i18n="navProgress">متابعة التطور</a></li>
-                    <li><a href="#safety" class="nav-link" data-i18n="navSafety">الأمان والمعلمون</a></li>
-                    <li><a href="#pricing" class="nav-link" data-i18n="navPricing">الأسعار والعروض</a></li>
+                    <li><a href="#why" class="nav-link" data-i18n="nav.why">لماذا نحن</a></li>
+                    <li><a href="#how" class="nav-link" data-i18n="nav.how">كيف نعمل</a></li>
+                    <li><a href="#topics" class="nav-link" data-i18n="nav.topics">المواضيع</a></li>
+                    <li><a href="#progress" class="nav-link" data-i18n="nav.progress">تطورك</a></li>
+                    <li><a href="#pricing" class="nav-link" data-i18n="nav.pricing">الأسعار</a></li>
                 </ul>
             </nav>
 
             <div class="header-actions">
-                <button class="lang-btn" id="lang-toggle-btn" aria-label="تغيير اللغة">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                    <span id="lang-text">English</span>
+                <button class="lang-btn" id="lang-toggle" data-i18n-attr="aria-label:nav.switchLang" aria-label="تغيير اللغة">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span id="lang-label">English</span>
                 </button>
-                <button class="btn btn-primary open-booking-modal" data-i18n="navBookTrial">احجز تقييمك المجاني</button>
+
+                <button class="btn btn-primary header-cta open-booking" data-i18n="cta.short">احجز تقييمك المجاني</button>
+
+                <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-drawer" data-i18n-attr="aria-label:nav.openMenu" aria-label="فتح القائمة">
+                    <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="nav-drawer" id="nav-drawer">
+            <div class="drawer-inner">
+                <ul class="drawer-links">
+                    <li><a href="#why" class="drawer-link"><span data-i18n="nav.why">لماذا نحن</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a></li>
+                    <li><a href="#how" class="drawer-link"><span data-i18n="nav.how">كيف نعمل</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a></li>
+                    <li><a href="#topics" class="drawer-link"><span data-i18n="nav.topics">المواضيع</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a></li>
+                    <li><a href="#progress" class="drawer-link"><span data-i18n="nav.progress">تطورك</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a></li>
+                    <li><a href="#pricing" class="drawer-link"><span data-i18n="nav.pricing">الأسعار</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a></li>
+                    <li><a href="#faq" class="drawer-link"><span data-i18n="nav.faq">الأسئلة الشائعة</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a></li>
+                </ul>
+
+                <button class="btn btn-primary btn-block open-booking" data-i18n="cta.short">احجز تقييمك المجاني</button>
             </div>
         </div>
     </header>
 
-    <!-- ==========================================================================
-         HERO SECTION (ENGRAVED PATTERN + FADING EDGES + VIDEO)
-         ========================================================================== -->
-    <section class="hero-section">
-        <!-- Engraved Pattern Layer with radial fade mask -->
-        <div class="hero-pattern-bg" aria-hidden="true"></div>
+    <main>
 
-        <div class="container hero-container">
-            <h1 class="hero-title" data-i18n="heroTitle">
-                تكلّم الإنجليزية بثقة وسهولة، <span>خطوة بخطوة</span>
-            </h1>
+    <!-- ======================================================================
+         HERO
+         ====================================================================== -->
+    <section class="hero">
+        <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+        <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
+        <div class="hero-pattern" aria-hidden="true"></div>
 
-            <p class="hero-subheadline" data-i18n="heroSubtitle">
-                برنامج مبسط ومصمم لمساعدتك على بناء طلاقتك في المحادثة بأسلوب ممتع، سلس وبدون أي تعقيد.
-            </p>
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <span class="hero-badge reveal" data-i18n="hero.badge">أول حصة مجانية</span>
 
-            <div class="hero-trust-bar">
-                <div class="trust-item">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-i18n="trustStat1">98% نسبة رضا المتعلمين وأولياء الأمور</span>
-                </div>
-                <div class="trust-item">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-i18n="trustStat2">مسار تعلم مبسط وفق معايير عالمية</span>
-                </div>
-                <div class="trust-item">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span data-i18n="trustStat3">معلمون ومرافقون مفحوصون وموثوقون</span>
+                <h1 class="hero-title reveal" data-i18n-html="hero.title">
+                    تكلّم الإنجليزية <span>بثقة</span>
+                </h1>
+
+                <p class="hero-lead reveal" data-i18n="hero.lead">
+                    جلسات محادثة قصيرة تجعلك تتحدث من اليوم الأول.
+                </p>
+
+                <div class="hero-actions reveal">
+                    <button class="btn btn-primary open-booking" data-i18n="cta.long">احجز حصتك التجريبية</button>
+                    <a href="#how" class="btn btn-secondary" data-i18n="cta.how">كيف نعمل؟</a>
                 </div>
             </div>
 
-            <div class="hero-actions">
-                <button class="btn btn-primary open-booking-modal" data-i18n="heroCta">احجز حصتك التجريبية والتقييم المجاني</button>
-                <a href="#pricing" class="btn btn-secondary">عرض برنامج 3 أشهر</a>
-            </div>
-
-            <!-- HERO VIDEO CONTAINER (Positioned directly under selling proposition / title) -->
-            <div class="hero-video-wrapper" id="hero-video-trigger" role="button" aria-label="مشاهدة فيديو التقديم">
-                <!-- High Quality Poster Image -->
-                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1400&auto=format&fit=crop" alt="طلاب في جلسة تعليمية تفاعلية وممتعة" class="hero-video-poster">
-                
+            <div class="hero-video reveal-scale" id="video-trigger" role="button" tabindex="0" data-i18n-attr="aria-label:hero.videoAria" aria-label="مشاهدة الفيديو التعريفي">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1400&auto=format&fit=crop" alt="" data-i18n-attr="alt:hero.videoAlt">
                 <div class="hero-video-overlay">
-                    <div class="play-btn-pulse">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    </div>
-                    <div class="video-caption" data-i18n="heroVideoCaption">شاهد كيف تبدأ التحدث بالإنجليزية بكل أريحية وثقة</div>
-                </div>
-
-                <div class="video-tag">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    <span data-i18n="heroVideoTag">بيئة تعليمية آمنة ومرافقون معتمدون 100%</span>
+                    <span class="play-button">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==========================================================================
-         SECTION 2: PROBLEM & EMPATHY AGITATION
-         ========================================================================== -->
-    <section class="section section-light" id="problem">
+    <!-- ======================================================================
+         STATS STRIP
+         ====================================================================== -->
+    <section class="stats-strip">
         <div class="container">
-            <div class="section-header">
-                <div class="section-kicker" data-i18n="problemKicker">التحدي في التعلم</div>
-                <h2 class="section-title" data-i18n="problemTitle">لماذا لا تمنحنا الطرق التقليدية القدرة على التحدث بطلاقة؟</h2>
-                <p class="section-subtitle" data-i18n="problemSub">يقضي الكثيرون سنوات في حفظ القواعد الجافة، لكنهم يحتاجون لتطبيق عملي وسلس لتبدؤوا في التحدث بطبيعية.</p>
-            </div>
-
-            <div class="problem-grid">
-                <div class="problem-card">
-                    <div class="problem-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                    </div>
-                    <h3 class="problem-title">التركيز المفرط على حفظ القواعد</h3>
-                    <p class="problem-desc">التركيز الدائم على الامتحانات التحريرية يغفل جانب المحادثة والتواصل الواقعي الذي نحتاجه في الحياة اليومية والعمل.</p>
+            <div class="stats-grid">
+                <div class="reveal">
+                    <div class="stat-figure" data-count="80" data-suffix="%">80%</div>
+                    <div class="stat-caption" data-i18n="stats.caption1">من وقت الحصة أنت من يتحدث</div>
                 </div>
-
-                <div class="problem-card">
-                    <div class="problem-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    </div>
-                    <h3 class="problem-title">حاجز التردد والمجموعات الكبيرة</h3>
-                    <p class="problem-desc">في الفصول المزدحمة يقل وقت التحدث الفردي، مما يجعل المتعلم يتردد في المشاركة أو الخوف من ارتكاب الأخطاء.</p>
+                <div class="reveal">
+                    <div class="stat-figure" data-count="4" data-prefix="1:">1:4</div>
+                    <div class="stat-caption" data-i18n="stats.caption2">أقصى عدد في المجموعة</div>
                 </div>
-
-                <div class="problem-card">
-                    <div class="problem-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                    </div>
-                    <h3 class="problem-title">غياب التطبيق الممتع والعملي</h3>
-                    <p class="problem-desc">دون ممارسة تفاعلية في مواضيع قريبة من اهتماماتك، يصبح التعلم عبئاً بدلاً من تجربة ممتعة ومحفزة.</p>
-                </div>
-            </div>
-
-            <!-- Comparison Box -->
-            <div class="comparison-box">
-                <div class="comparison-column traditional">
-                    <h4>التعليم التقليدي والدروس الجافة</h4>
-                    <ul class="comparison-list">
-                        <li class="comparison-item">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-error-500)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-                            <span>مناهج قديمة تركز على الحفظ فقط دون التحدث.</span>
-                        </li>
-                        <li class="comparison-item">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-error-500)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-                            <span>أقل من دقيقتين كمعدل حديث فردي في الحصة.</span>
-                        </li>
-                        <li class="comparison-item">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-error-500)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-                            <span>غياب المتابعة المستمرة لخطوات التطور.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="comparison-column our-way">
-                    <h4>نهج "The English Guide" المبسط</h4>
-                    <ul class="comparison-list">
-                        <li class="comparison-item">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-success-500)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span>مواضيع تفاعلية وعصرية تناسب اهتماماتك.</span>
-                        </li>
-                        <li class="comparison-item">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-success-500)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span>80%+ من وقت الحصة مخصص لممارسة المحادثة.</span>
-                        </li>
-                        <li class="comparison-item">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-success-500)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span>تقارير متابعة أسبوعية دقيقة وشفافة.</span>
-                        </li>
-                    </ul>
+                <div class="reveal">
+                    <div class="stat-figure" data-count="15" data-suffix="′">15′</div>
+                    <div class="stat-caption" data-i18n="stats.caption3">تقييم مجاني للمستوى</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==========================================================================
-         SECTION 3: 3-STEP METHODOLOGY & CEFR ROADMAP
-         ========================================================================== -->
-    <section class="section" id="methodology">
+    <!-- ======================================================================
+         WHY — old problem cards + comparison, merged
+         ====================================================================== -->
+    <section class="section section-alt" id="why">
         <div class="container">
-            <div class="section-header">
-                <div class="section-kicker" data-i18n="methodKicker">The 3-Pillar Solution</div>
-                <h2 class="section-title" data-i18n="methodTitle">How The English Guide Builds Fast Fluency</h2>
+            <div class="section-header reveal">
+                <span class="section-kicker" data-i18n="why.kicker">الفرق</span>
+                <h2 class="section-title" data-i18n="why.title">سنوات من القواعد، وما زلت لا تتحدث</h2>
             </div>
 
-            <div class="method-grid">
-                <div class="method-card">
-                    <div class="method-step-num">01</div>
-                    <h3 data-i18n="method1Title">1. Modern Teen-First Topics</h3>
-                    <p data-i18n="method1Desc">No dry grammar drills. We teach through topics teens actually care about — gaming, technology, pop media, and global trends.</p>
+            <div class="versus">
+                <div class="versus-tabs" role="tablist">
+                    <button class="versus-tab is-active" role="tab" aria-selected="true" aria-controls="panel-ours" data-panel="ours" data-i18n="why.tabOurs">معنا</button>
+                    <button class="versus-tab" role="tab" aria-selected="false" aria-controls="panel-old" data-panel="old" data-i18n="why.tabOld">الطريقة التقليدية</button>
                 </div>
 
-                <div class="method-card">
-                    <div class="method-step-num">02</div>
-                    <h3 data-i18n="method2Title">2. Safe Small-Group Speaking</h3>
-                    <p data-i18n="method2Desc">Interactive 1-on-1 or small groups of 3-4 peers. Zero judgment environment designed to eliminate shyness from Day 1.</p>
+                <span class="versus-badge" aria-hidden="true">VS</span>
+
+                <div class="versus-panel is-active" id="panel-ours" role="tabpanel">
+                    <div class="versus-card is-ours reveal">
+                        <span class="versus-label" data-i18n="why.labelOurs">معنا</span>
+                        <ul class="versus-list">
+                            <li class="versus-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span data-i18n="why.ours1">تتحدث من الحصة الأولى</span>
+                            </li>
+                            <li class="versus-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span data-i18n="why.ours2">مواضيع تهمك فعلاً</span>
+                            </li>
+                            <li class="versus-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span data-i18n="why.ours3">مجموعة صغيرة بلا إحراج</span>
+                            </li>
+                            <li class="versus-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span data-i18n="why.ours4">تقرير تطور كل أسبوع</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
 
-                <div class="method-card">
-                    <div class="method-step-num">03</div>
-                    <h3 data-i18n="method3Title">3. Structured CEFR Roadmap</h3>
-                    <p data-i18n="method3Desc">Mapped to international standards (A1 to C1). Clear milestones so parents see quantifiable academic progress.</p>
-                </div>
-            </div>
-
-            <!-- CEFR Roadmap -->
-            <div class="cefr-roadmap">
-                <div class="cefr-title">International CEFR Level Progression for Teenagers</div>
-                <div class="cefr-steps">
-                    <div class="cefr-step active">
-                        <span class="cefr-badge">LEVEL A1</span>
-                        <div class="cefr-name">Shy Beginner</div>
-                        <div class="cefr-desc">Basic phrases, introductions & essential daily vocabulary.</div>
-                    </div>
-                    <div class="cefr-step active">
-                        <span class="cefr-badge">LEVEL A2</span>
-                        <div class="cefr-name">Active Speaker</div>
-                        <div class="cefr-desc">Expressing opinions, describing events & gaming/tech topics.</div>
-                    </div>
-                    <div class="cefr-step">
-                        <span class="cefr-badge">LEVEL B1</span>
-                        <div class="cefr-name">Confident Communicator</div>
-                        <div class="cefr-desc">Fluid conversations, school presentations & debate readiness.</div>
-                    </div>
-                    <div class="cefr-step">
-                        <span class="cefr-badge">LEVEL B2/C1</span>
-                        <div class="cefr-name">Global Scholar</div>
-                        <div class="cefr-desc">University readiness, IELTS/TOEFL foundation & accent mastery.</div>
+                <div class="versus-panel" id="panel-old" role="tabpanel">
+                    <div class="versus-card is-old reveal">
+                        <span class="versus-label" data-i18n="why.labelOld">الطريقة التقليدية</span>
+                        <ul class="versus-list">
+                            <li class="versus-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                <span data-i18n="why.old1">حفظ قواعد للامتحان</span>
+                            </li>
+                            <li class="versus-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                <span data-i18n="why.old2">مواضيع بعيدة عن حياتك</span>
+                            </li>
+                            <li class="versus-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                <span data-i18n="why.old3">فصل مزدحم وخوف من الخطأ</span>
+                            </li>
+                            <li class="versus-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                <span data-i18n="why.old4">لا تعرف أين وصلت</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==========================================================================
-         SECTION 4: TEEN "COOL FACTOR" INTERACTIVE SHOWCASE
-         ========================================================================== -->
-    <section class="section section-light" id="teen-topics">
+    <!-- ======================================================================
+         HOW — three steps
+         ====================================================================== -->
+    <section class="section" id="how">
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title" data-i18n="topicTitle">Built for Teens. Loved by Teens.</h2>
-                <p class="section-subtitle" data-i18n="topicSub">Explore the modern curriculum categories keeping students engaged week after week.</p>
+            <div class="section-header reveal">
+                <span class="section-kicker" data-i18n="how.kicker">كيف نعمل</span>
+                <h2 class="section-title" data-i18n="how.title">ثلاث خطوات فقط</h2>
             </div>
 
-            <div class="teen-topics-wrapper">
-                <div class="topic-nav">
-                    <button class="topic-btn active" data-topic="gaming">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
-                        <span>Esports & Gaming</span>
-                    </button>
-                    <button class="topic-btn" data-topic="tech">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/></svg>
-                        <span>AI & Future Tech</span>
-                    </button>
-                    <button class="topic-btn" data-topic="culture">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
-                        <span>Global Culture</span>
-                    </button>
-                </div>
-
-                <div class="topic-content-card">
-                    <span class="topic-tag">INTERACTIVE LESSON MODULE</span>
-                    <h3 class="topic-title" id="topic-display-title">Esports & Gaming Culture</h3>
-                    <p class="topic-desc" id="topic-display-desc">Learn strategy vocabulary, team communication, and streaming phraseology through popular games.</p>
-                    <div class="topic-sample-box">
-                        <strong>Sample Speaking Prompt:</strong>
-                        <div id="topic-display-sample">"Let's coordinate our strategy before the next round!"</div>
+            <div class="steps">
+                <article class="step reveal">
+                    <span class="step-num">01</span>
+                    <div>
+                        <h3 data-i18n="how.step1Title">تقييم مجاني</h3>
+                        <p data-i18n="how.step1Desc">15 دقيقة نحدد فيها مستواك وهدفك.</p>
                     </div>
+                </article>
+
+                <article class="step reveal">
+                    <span class="step-num">02</span>
+                    <div>
+                        <h3 data-i18n="how.step2Title">حصتان أسبوعياً</h3>
+                        <p data-i18n="how.step2Desc">محادثة مباشرة في مجموعة صغيرة أو فردية.</p>
+                    </div>
+                </article>
+
+                <article class="step reveal">
+                    <span class="step-num">03</span>
+                    <div>
+                        <h3 data-i18n="how.step3Title">تقرير أسبوعي</h3>
+                        <p data-i18n="how.step3Desc">ترى تطورك بالأرقام، لا بالإحساس.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         TOPICS
+         ====================================================================== -->
+    <section class="section" id="topics">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-kicker" data-i18n="topics.kicker">المحتوى</span>
+                <h2 class="section-title" data-i18n="topics.title">تتحدث عمّا يهمك</h2>
+            </div>
+
+            <!-- Photos: Pexels (free licence, no attribution required), ids 3182808, 1498337, 7550448 and
+                 17404910. Each crops to the card's 16:10 frame: to swap one, change the id in its src and in all
+                 three srcset URLs, and tune the crop in the per-topic object-position rules in styles.css. -->
+            <div class="topics">
+                <div class="topic-grid">
+                    <article class="topic-card reveal" data-topic="daily">
+                        <div class="topic-media">
+                            <img src="https://images.pexels.com/photos/3182808/pexels-photo-3182808.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                                 srcset="https://images.pexels.com/photos/3182808/pexels-photo-3182808.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500 500w,
+                                         https://images.pexels.com/photos/3182808/pexels-photo-3182808.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800 800w,
+                                         https://images.pexels.com/photos/3182808/pexels-photo-3182808.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
+                                 sizes="(min-width: 1024px) 265px, (min-width: 640px) calc((100vw - 72px) / 2), calc(100vw - 40px)"
+                                 alt="" loading="lazy" decoding="async">
+                        </div>
+                        <div class="topic-content">
+                            <h3 data-topic-title>محادثات الحياة اليومية</h3>
+                            <p data-topic-desc>يومك، عائلتك، خططك — بمفردات بسيطة تستخدمها فوراً.</p>
+                            <dl class="topic-sample">
+                                <dt class="u-visually-hidden" data-i18n="topics.sampleLabel">مثال على سؤال الحصة</dt>
+                                <dd data-topic-sample>"Tell me about the best part of your week."</dd>
+                            </dl>
+                        </div>
+                    </article>
+
+                    <article class="topic-card reveal" data-topic="tech">
+                        <div class="topic-media">
+                            <img src="https://images.pexels.com/photos/1498337/pexels-photo-1498337.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                                 srcset="https://images.pexels.com/photos/1498337/pexels-photo-1498337.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500 500w,
+                                         https://images.pexels.com/photos/1498337/pexels-photo-1498337.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800 800w,
+                                         https://images.pexels.com/photos/1498337/pexels-photo-1498337.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
+                                 sizes="(min-width: 1024px) 265px, (min-width: 640px) calc((100vw - 72px) / 2), calc(100vw - 40px)"
+                                 alt="" loading="lazy" decoding="async">
+                        </div>
+                        <div class="topic-content">
+                            <h3 data-topic-title>التكنولوجيا والذكاء الاصطناعي</h3>
+                            <p data-topic-desc>التطبيقات والذكاء الاصطناعي وأثره على عملك ودراستك.</p>
+                            <dl class="topic-sample">
+                                <dt class="u-visually-hidden" data-i18n="topics.sampleLabel">مثال على سؤال الحصة</dt>
+                                <dd data-topic-sample>"How has AI changed the way you work?"</dd>
+                            </dl>
+                        </div>
+                    </article>
+
+                    <article class="topic-card reveal" data-topic="work">
+                        <div class="topic-media">
+                            <img src="https://images.pexels.com/photos/7550448/pexels-photo-7550448.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                                 srcset="https://images.pexels.com/photos/7550448/pexels-photo-7550448.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500 500w,
+                                         https://images.pexels.com/photos/7550448/pexels-photo-7550448.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800 800w,
+                                         https://images.pexels.com/photos/7550448/pexels-photo-7550448.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
+                                 sizes="(min-width: 1024px) 265px, (min-width: 640px) calc((100vw - 72px) / 2), calc(100vw - 40px)"
+                                 alt="" loading="lazy" decoding="async">
+                        </div>
+                        <div class="topic-content">
+                            <h3 data-topic-title>لغة العمل والدراسة</h3>
+                            <p data-topic-desc>تقدّم نفسك، تشرح عملك، وتشارك في الاجتماعات بثقة.</p>
+                            <dl class="topic-sample">
+                                <dt class="u-visually-hidden" data-i18n="topics.sampleLabel">مثال على سؤال الحصة</dt>
+                                <dd data-topic-sample>"Walk me through what you do."</dd>
+                            </dl>
+                        </div>
+                    </article>
+
+                    <article class="topic-card reveal" data-topic="culture">
+                        <div class="topic-media">
+                            <img src="https://images.pexels.com/photos/17404910/pexels-photo-17404910.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"
+                                 srcset="https://images.pexels.com/photos/17404910/pexels-photo-17404910.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=500 500w,
+                                         https://images.pexels.com/photos/17404910/pexels-photo-17404910.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800 800w,
+                                         https://images.pexels.com/photos/17404910/pexels-photo-17404910.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
+                                 sizes="(min-width: 1024px) 265px, (min-width: 640px) calc((100vw - 72px) / 2), calc(100vw - 40px)"
+                                 alt="" loading="lazy" decoding="async">
+                        </div>
+                        <div class="topic-content">
+                            <h3 data-topic-title>السفر والثقافة</h3>
+                            <p data-topic-desc>المطارات، الفنادق، الطعام، والمواقف التي تحتاجها فعلاً.</p>
+                            <dl class="topic-sample">
+                                <dt class="u-visually-hidden" data-i18n="topics.sampleLabel">مثال على سؤال الحصة</dt>
+                                <dd data-topic-sample>"One day in a new city — how do you spend it?"</dd>
+                            </dl>
+                        </div>
+                    </article>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==========================================================================
-         SECTION 5: PARENT OVERSIGHT & PROGRESS REPORT PREVIEW
-         ========================================================================== -->
-    <section class="section" id="parent-oversight">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title" data-i18n="parentReportTitle">Complete Oversight Without Micro-Managing</h2>
-                <p class="section-subtitle" data-i18n="parentReportSub">Receive automated weekly progress reports straight to your phone with vocabulary expansion and speaking fluency metrics.</p>
+    <!-- ======================================================================
+         PROGRESS
+         ====================================================================== -->
+    <section class="section section-alt" id="progress">
+        <div class="container progress-grid">
+            <div class="progress-copy reveal">
+                <span class="section-kicker" data-i18n="report.kicker">تطورك</span>
+                <h2 class="section-title" data-i18n="report.title">تقرير واحد كل أسبوع</h2>
+                <p class="progress-lead" data-i18n="report.lead">كل أسبوع يصلك تقرير عبر البريد أو واتساب: الحضور، المفردات الجديدة، ومستوى الثقة في التحدث، مع ملاحظة من المعلم.</p>
             </div>
 
-            <!-- Report Card Interactive Mockup -->
-            <div class="report-card-preview">
-                <div class="report-header">
-                    <div class="student-info">
-                        <div class="student-avatar">AS</div>
-                        <div>
-                            <div class="student-name">Adam S. (14 yrs)</div>
-                            <div class="student-meta">Grade 9 • Beginner A1 Progression</div>
+            <!-- Photo: "Father and Son Sitting on the Floor" by Timur Weber on Pexels (free licence, no
+                 attribution required). Any picture works here, it crops to the frame: swap the URLs
+                 and keep the 3 widths so phones don't download the large one. -->
+            <div class="progress-stage">
+                <figure class="progress-photo reveal-scale">
+                    <img src="https://images.pexels.com/photos/9127073/pexels-photo-9127073.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1300"
+                         srcset="https://images.pexels.com/photos/9127073/pexels-photo-9127073.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900 900w,
+                                 https://images.pexels.com/photos/9127073/pexels-photo-9127073.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1300 1300w,
+                                 https://images.pexels.com/photos/9127073/pexels-photo-9127073.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800 1800w"
+                         sizes="(min-width: 500px) 860px, 640px"
+                         width="1800" height="1200" alt="" data-i18n-attr="alt:report.photoAlt" loading="lazy" decoding="async">
+                </figure>
+
+                <div class="float-card fc-student reveal">
+                    <div class="fc-body">
+                        <div class="student">
+                            <span class="student-avatar" aria-hidden="true">AS</span>
+                            <div>
+                                <div class="student-name" data-i18n="report.studentName">آدم س.</div>
+                                <div class="student-meta" data-i18n="report.studentMeta">المستوى A1</div>
+                            </div>
+                        </div>
+                        <span class="chip report-status" data-i18n="report.status">الأسبوع 4 • على المسار</span>
+                    </div>
+                </div>
+
+                <div class="float-card fc-confidence reveal">
+                    <div class="fc-body">
+                        <div class="ring" id="confidence-ring" data-ring="92">
+                            <span class="ring-value" data-count="92" data-suffix="%">92%</span>
+                        </div>
+                        <div class="metric-label" data-i18n="report.metric1">ثقة التحدث</div>
+                    </div>
+                </div>
+
+                <div class="float-card fc-words reveal">
+                    <div class="fc-body">
+                        <span class="fc-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                        </span>
+                        <div class="fc-text">
+                            <div class="metric-figure" data-count="48" data-prefix="+">+48</div>
+                            <div class="metric-label" data-i18n="report.metric2">مفردة جديدة</div>
                         </div>
                     </div>
-                    <div class="report-badge">WEEK 4 REPORT • CEFR ON TRACK</div>
                 </div>
 
-                <div class="report-stats-grid">
-                    <div class="stat-box">
-                        <div class="stat-value">92%</div>
-                        <div class="stat-label">Speaking Confidence Score</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-value">+48</div>
-                        <div class="stat-label">New Vocab Words Mastered</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-value">100%</div>
-                        <div class="stat-label">Session Attendance & Punctuality</div>
+                <div class="float-card fc-sessions reveal">
+                    <div class="fc-body">
+                        <span class="fc-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><polyline points="9 16 11 18 15 14"/></svg>
+                        </span>
+                        <div class="fc-text">
+                            <div class="metric-figure" data-count="8" data-suffix="/8">8/8</div>
+                            <div class="metric-label" data-i18n="report.metric3">حصة حضرها</div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="teacher-notes-box">
-                    <strong>Teacher Feedback Note:</strong>
-                    "Adam has overcome his initial hesitation in group discussions. He led today's presentation on artificial intelligence with clear pronunciation and natural sentence structure!"
+                <div class="float-card fc-note reveal">
+                    <dl class="fc-body">
+                        <dt data-i18n="report.noteLabel">ملاحظة المعلم</dt>
+                        <dd data-i18n="report.noteBody">"تجاوز آدم تردده في النقاش، وقاد عرضاً كاملاً بنطق واضح."</dd>
+                    </dl>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==========================================================================
-         SECTION 6: TEACHER CREDENTIALS & SECURITY ENGINE
-         ========================================================================== -->
+    <!-- ======================================================================
+         SAFETY
+         ====================================================================== -->
     <section class="section section-dark" id="safety">
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title" data-i18n="safetyTitle">100% Verified, Certified & Monitored</h2>
-                <p class="section-subtitle" data-i18n="safetySub">Your teenager's safety and privacy are our top priority.</p>
+            <div class="section-header reveal">
+                <span class="section-kicker" data-i18n="safety.kicker">الثقة</span>
+                <h2 class="section-title" data-i18n="safety.title">بيئة آمنة ومعلمون معتمدون</h2>
             </div>
 
-            <div class="security-grid">
-                <div class="security-card">
-                    <div class="security-icon">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    </div>
-                    <h3>Background Checked Tutors</h3>
-                    <p>Every instructor undergoes rigorous identity verification, criminal background checks, and ESL certification audits.</p>
-                </div>
+            <div class="safety-grid">
+                <article class="safety-item reveal">
+                    <span class="icon-tile">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </span>
+                    <h3 data-i18n="safety.item1Title">معلمون مفحوصون</h3>
+                    <p data-i18n="safety.item1Desc">تحقق من الهوية والشهادات والخبرة.</p>
+                </article>
 
-                <div class="security-card">
-                    <div class="security-icon">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-                    </div>
-                    <h3>Monitored Classrooms</h3>
-                    <p>100% of live online sessions are recorded, monitored, and encrypted to ensure a safe, zero-tolerance environment.</p>
-                </div>
+                <article class="safety-item reveal">
+                    <span class="icon-tile">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                    </span>
+                    <h3 data-i18n="safety.item2Title">جلسات موثّقة</h3>
+                    <p data-i18n="safety.item2Desc">كل حصة مسجلة لضمان الجودة.</p>
+                </article>
 
-                <div class="security-card">
-                    <div class="security-icon">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    </div>
-                    <h3>Bank-Grade Data Privacy</h3>
-                    <p>Built with enterprise security standards. Student data is encrypted and never shared or sold to third parties.</p>
-                </div>
+                <article class="safety-item reveal">
+                    <span class="icon-tile">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </span>
+                    <h3 data-i18n="safety.item3Title">بياناتك محفوظة</h3>
+                    <p data-i18n="safety.item3Desc">لا نشاركها مع أي طرف ثالث.</p>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- ==========================================================================
-         SECTION 7: PRICING (SINGLE 3-MONTH OFFER CARD)
-         ========================================================================== -->
-    <section class="section section-light" id="pricing">
+    <!-- ======================================================================
+         PRICING
+         ====================================================================== -->
+    <section class="section" id="pricing">
         <div class="container">
-            <div class="section-header">
-                <div class="section-kicker" data-i18n="pricingKicker">Exclusive 3-Month Offer</div>
-                <h2 class="section-title" data-i18n="pricingTitle">The Teen Fluency 3-Month Program</h2>
-                <p class="section-subtitle" data-i18n="pricingSub">Comprehensive coaching designed to take your child from beginner to confident speaker.</p>
+            <div class="section-header reveal">
+                <span class="section-kicker" data-i18n="pricing.kicker">الأسعار</span>
+                <h2 class="section-title" data-i18n="pricing.title">باقة واحدة، كل شيء مشمول</h2>
             </div>
 
-            <div class="pricing-wrapper">
-                <div class="pricing-card">
-                    <div class="pricing-ribbon">POPULAR CHOICE</div>
+            <div class="pricing-card reveal-scale">
+                <div class="pricing-flag" data-i18n="pricing.flag">برنامج 3 أشهر</div>
 
-                    <div class="pricing-header">
-                        <div class="pricing-title">3-Month Fluency Accelerator</div>
-                        <div class="pricing-subtitle">Ideal for Middle & High Schoolers starting from scratch</div>
-                    </div>
-
-                    <div class="pricing-price-box">
-                        <div class="pricing-amount">
-                            <span class="pricing-currency">$</span>299
-                        </div>
-                        <div class="pricing-period">Full 3-Month All-Inclusive Package</div>
-                        <div class="pricing-breakdown" data-i18n="pricingPerLesson">Just ~$12 per session (vs. $45+ private local tutors)</div>
+                <div class="pricing-body">
+                    <div class="pricing-price">
+                        <div class="price-amount"><sup>$</sup><span data-count="299">299</span></div>
+                        <div class="price-period" data-i18n="pricing.period">للبرنامج كاملاً — 24 حصة</div>
+                        <span class="price-compare" data-i18n="pricing.compare">~12$ للحصة</span>
                     </div>
 
                     <ul class="pricing-features">
                         <li class="pricing-feature">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span><strong>24 Live Speaking Sessions</strong> (2 Classes per week with certified ESL tutors)</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span data-i18n="pricing.feat1">حصتان مباشرتان كل أسبوع</span>
                         </li>
                         <li class="pricing-feature">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span><strong>Small Groups (Max 4 Students)</strong> or 1-on-1 personalized attention</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span data-i18n="pricing.feat2">مجموعة من 4 أو جلسة فردية</span>
                         </li>
                         <li class="pricing-feature">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span><strong>Weekly Parent Oversight Dashboard</strong> & Progress Reports</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span data-i18n="pricing.feat3">تقرير تطور أسبوعي</span>
                         </li>
                         <li class="pricing-feature">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span><strong>Full CEFR Level Advancement Guarantee</strong> (A1 to A2/B1 transition)</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span data-i18n="pricing.feat4">تقييم مستوى في البداية والنهاية</span>
                         </li>
                         <li class="pricing-feature">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                            <span><strong>24/7 Access to Teen Practice Hub</strong> & Gamified Learning Exercises</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span data-i18n="pricing.feat5">تمارين تطبيق بين الحصص</span>
                         </li>
                     </ul>
 
-                    <button class="btn btn-primary open-booking-modal" style="width: 100%; padding: 16px; font-size: 1.1rem;" data-i18n="pricingCta">
-                        Claim 3-Month Offer & Book Free Trial
-                    </button>
+                    <button class="btn btn-primary btn-block open-booking" data-i18n="cta.long">احجز حصتك التجريبية</button>
 
-                    <div class="pricing-guarantee">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-                        <span data-i18n="pricingGuarantee">100% Risk-Free 14-Day Money-Back Guarantee</span>
-                    </div>
+                    <p class="pricing-guarantee">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                        <span data-i18n="pricing.guarantee">استرجاع كامل خلال 14 يوماً</span>
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==========================================================================
-         SECTION 8: FAQ ACCORDION
-         ========================================================================== -->
-    <section class="section" id="faq">
+    <!-- ======================================================================
+         FAQ
+         ====================================================================== -->
+    <section class="section section-alt" id="faq">
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title" data-i18n="faqTitle">Frequently Asked Questions</h2>
+            <div class="section-header reveal">
+                <span class="section-kicker" data-i18n="faq.kicker">أسئلة</span>
+                <h2 class="section-title" data-i18n="faq.title">الأسئلة الشائعة</h2>
             </div>
 
-            <div class="faq-wrapper">
-                <div class="faq-item active">
-                    <button class="faq-question">
-                        <span>What if my teenager refuses to attend or gets bored?</span>
-                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            <div class="faq-list">
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq-a1">
+                        <span data-i18n="faq.q1">أنا مبتدئ تماماً، هل يناسبني؟</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
                     </button>
-                    <div class="faq-answer">
-                        Unlike traditional school classes, our curriculum is built around teen culture (Esports, AI, gaming, and global trends). 94% of students report looking forward to their weekly sessions because they talk about topics they love with peers their age.
-                    </div>
+                    <div class="faq-answer" id="faq-a1"><div>
+                        <p data-i18n="faq.a1">نعم. التقييم المجاني يحدد مستواك، ونضعك مع مجموعة في نفس مستواك تماماً.</p>
+                    </div></div>
                 </div>
 
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span>Is this suitable for a complete beginner (A1 Level)?</span>
-                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq-a2">
+                        <span data-i18n="faq.q2">ماذا لو فقدت الحماس؟</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
                     </button>
-                    <div class="faq-answer">
-                        Yes! We specialize in beginner teenagers. During your free 15-minute placement evaluation, our academic advisor assesses your child's starting point so they are placed in a group with peers at the exact same level.
-                    </div>
+                    <div class="faq-answer" id="faq-a2"><div>
+                        <p data-i18n="faq.a2">الحصص قصيرة، والمواضيع تختارها أنت، ومعظم الوقت أنت من يتحدث وليس المعلم.</p>
+                    </div></div>
                 </div>
 
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span>How do I track my child's progress as a parent?</span>
-                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq-a3">
+                        <span data-i18n="faq.q3">هل يمكن تغيير موعد الحصة؟</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
                     </button>
-                    <div class="faq-answer">
-                        You will receive an automated weekly progress report straight to your email or WhatsApp, detailing attendance, vocabulary acquired, speaking confidence metrics, and personalized notes from the teacher.
-                    </div>
+                    <div class="faq-answer" id="faq-a3"><div>
+                        <p data-i18n="faq.a3">نعم، بإشعار 24 ساعة ودون أي رسوم إضافية.</p>
+                    </div></div>
                 </div>
 
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span>What are the safety standards for online tutors?</span>
-                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                <div class="faq-item reveal">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq-a4">
+                        <span data-i18n="faq.q4">كيف أتابع تطوري؟</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
                     </button>
-                    <div class="faq-answer">
-                        All teachers are background-checked, certified ESL educators specialized in teenager pedagogy. All sessions are 100% recorded and monitored for student safety and quality assurance.
-                    </div>
+                    <div class="faq-answer" id="faq-a4"><div>
+                        <p data-i18n="faq.a4">تقرير أسبوعي عبر البريد أو واتساب: الحضور، المفردات، ومستوى الثقة.</p>
+                    </div></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==========================================================================
+    <!-- ======================================================================
+         CLOSING CTA
+         ====================================================================== -->
+    <section class="section closing">
+        <div class="container closing-inner reveal">
+            <h2 data-i18n="closing.title">ابدأ بحصة مجانية</h2>
+            <p data-i18n="closing.lead">15 دقيقة تكفي لتعرف من أين تبدأ.</p>
+            <button class="btn btn-light open-booking" data-i18n="cta.long">احجز حصتك التجريبية</button>
+            <p class="closing-note" data-i18n="closing.note">بدون بطاقة بنكية، وبدون أي التزام.</p>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- ======================================================================
          FOOTER
-         ========================================================================== -->
+         ====================================================================== -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <img src="The English Guide logo full white.svg" alt="The English Guide" style="height: 36px;">
-                    <p>Empowering middle and high school students with real-world English speaking confidence through modern micro-learning and certified mentorship.</p>
+                    <img src="The English Guide logo full white.svg" alt="The English Guide">
+                    <p data-i18n="footer.about">جلسات محادثة عملية تبني ثقتك في التحدث بالإنجليزية.</p>
                 </div>
 
                 <div class="footer-col">
-                    <h5>Program</h5>
+                    <h4 data-i18n="footer.programTitle">البرنامج</h4>
                     <ul>
-                        <li><a href="#methodology">Methodology</a></li>
-                        <li><a href="#teen-topics">Teen Topics</a></li>
-                        <li><a href="#pricing">3-Month Package</a></li>
+                        <li><a href="#how" data-i18n="nav.how">كيف نعمل</a></li>
+                        <li><a href="#topics" data-i18n="nav.topics">المواضيع</a></li>
+                        <li><a href="#pricing" data-i18n="nav.pricing">الأسعار</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
-                    <h5>Parent Oversight</h5>
+                    <h4 data-i18n="footer.trackingTitle">المتابعة</h4>
                     <ul>
-                        <li><a href="#parent-oversight">Weekly Report Cards</a></li>
-                        <li><a href="#safety">Safety Standards</a></li>
-                        <li><a href="#faq">FAQs</a></li>
+                        <li><a href="#progress" data-i18n="footer.reports">التقارير الأسبوعية</a></li>
+                        <li><a href="#safety" data-i18n="nav.safety">الأمان</a></li>
+                        <li><a href="#faq" data-i18n="nav.faq">الأسئلة الشائعة</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
-                    <h5>Contact & Support</h5>
+                    <h4 data-i18n="footer.contactTitle">تواصل معنا</h4>
                     <ul>
                         <li><a href="mailto:support@theenglishguide.com">support@theenglishguide.com</a></li>
-                        <li><a href="#" class="open-booking-modal">Book Placement</a></li>
+                        <li><a href="#" class="open-booking" data-i18n="cta.short">احجز تقييمك المجاني</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <div>&copy; 2026 The English Guide. All rights reserved.</div>
-                <div>Privacy Policy • Terms of Service • Security Overview</div>
+                <div data-i18n="footer.rights">© 2026 The English Guide. جميع الحقوق محفوظة.</div>
+                <div class="footer-legal">
+                    <span data-i18n="footer.privacy">سياسة الخصوصية</span>
+                    <span data-i18n="footer.terms">شروط الاستخدام</span>
+                </div>
             </div>
         </div>
     </footer>
 
-    <!-- ==========================================================================
-         MODALS (BOOKING & VIDEO MODAL)
-         ========================================================================== -->
-    <!-- Booking Modal -->
-    <div class="modal-overlay" id="booking-modal">
+    <!-- ======================================================================
+         MODALS
+         ====================================================================== -->
+    <div class="modal" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-title">
         <div class="modal-card">
-            <button class="modal-close-btn" id="close-booking-modal" aria-label="Close Modal">&times;</button>
-            <h3 class="modal-title" data-i18n="modalTitle">Book Free Placement & Trial Lesson</h3>
-            <p class="modal-subtitle" data-i18n="modalSub">Fill out the quick form below. Our academic advisor will contact you to schedule your teen's 15-minute live assessment.</p>
+            <button class="modal-close" data-close-modal data-i18n-attr="aria-label:modal.close" aria-label="إغلاق">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
 
-            <form id="trial-booking-form">
-                <div class="form-group">
-                    <label class="form-label" for="input-parent-name">Parent Name</label>
-                    <input type="text" id="input-parent-name" class="form-input" placeholder="e.g. Sarah Al-Mansoor" required>
+            <h2 class="modal-title" id="booking-title" data-i18n="modal.title">احجز حصتك المجانية</h2>
+            <p class="modal-subtitle" data-i18n="modal.lead">أدخل بياناتك وسنتواصل معك لتحديد الموعد.</p>
+
+            <form id="booking-form" class="form-grid" novalidate>
+                <div>
+                    <label class="form-label" for="field-name" data-i18n="form.name">الاسم</label>
+                    <input type="text" id="field-name" class="form-input" autocomplete="name" required data-i18n-attr="placeholder:form.namePlaceholder" placeholder="مثال: سارة المنصور">
                 </div>
 
-                <div class="form-group">
-                    <label class="form-label" for="input-phone">Phone / WhatsApp Number</label>
-                    <input type="tel" id="input-phone" class="form-input" placeholder="e.g. +971 50 123 4567" required>
+                <div>
+                    <label class="form-label" for="field-phone" data-i18n="form.phone">رقم الهاتف / واتساب</label>
+                    <input type="tel" id="field-phone" class="form-input" autocomplete="tel" required data-i18n-attr="placeholder:form.phonePlaceholder" placeholder="مثال: ‎+971 50 000 0000">
                 </div>
 
-                <div class="form-group">
-                    <label class="form-label" for="input-email">Email Address</label>
-                    <input type="email" id="input-email" class="form-input" placeholder="e.g. parent@example.com" required>
+                <div>
+                    <label class="form-label" for="field-email" data-i18n="form.email">البريد الإلكتروني</label>
+                    <input type="email" id="field-email" class="form-input" autocomplete="email" required data-i18n-attr="placeholder:form.emailPlaceholder" placeholder="مثال: name@example.com">
                 </div>
 
-                <div class="form-group">
-                    <label class="form-label" for="input-teen-age">Teenager's Age / Grade</label>
-                    <select id="input-teen-age" class="form-select" required>
-                        <option value="12-14">12–14 years (Middle School / Grade 7-9)</option>
-                        <option value="15-18">15–18 years (High School / Grade 10-12)</option>
+                <div>
+                    <label class="form-label" for="field-level" data-i18n="form.level">مستواك الحالي</label>
+                    <select id="field-level" class="form-select" required>
+                        <option value="beginner" data-i18n="form.levelBeginner">مبتدئ</option>
+                        <option value="intermediate" data-i18n="form.levelIntermediate">متوسط</option>
+                        <option value="advanced" data-i18n="form.levelAdvanced">متقدم</option>
                     </select>
                 </div>
 
-                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;" data-i18n="formSubmit">
-                    Confirm Booking Request
-                </button>
+                <button type="submit" class="btn btn-primary btn-block" data-i18n="form.submit">تأكيد الحجز</button>
 
-                <div id="form-feedback-message" style="margin-top: 14px; font-size: 0.9rem; text-align: center; display: none;"></div>
+                <p class="form-feedback" id="form-feedback" role="status" hidden></p>
             </form>
         </div>
     </div>
 
-    <!-- Hero Video Player Modal -->
-    <div class="modal-overlay" id="video-modal">
-        <div class="modal-card video-modal-card">
-            <button class="modal-close-btn" id="close-video-modal" aria-label="Close Video">&times;</button>
-            <video id="modal-video-element" controls style="width: 100%; height: 100%; object-fit: cover;">
+    <div class="modal modal-video" id="video-modal" role="dialog" aria-modal="true" data-i18n-attr="aria-label:hero.videoAria" aria-label="مشاهدة الفيديو التعريفي">
+        <div class="modal-card">
+            <button class="modal-close" data-close-modal data-i18n-attr="aria-label:modal.close" aria-label="إغلاق">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <video id="promo-video" controls playsinline>
                 <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
-                Your browser does not support the video tag.
             </video>
         </div>
     </div>
 
-    <!-- Scripts -->
+    <!-- Sticky mobile CTA -->
+    <div class="cta-bar" id="cta-bar">
+        <div>
+            <span class="cta-bar-title" data-i18n="bar.title">تقييم مجاني 15 دقيقة</span>
+            <span class="cta-bar-sub" data-i18n="bar.sub">بدون أي التزام</span>
+        </div>
+        <button class="btn btn-primary open-booking" data-i18n="bar.cta">احجز الآن</button>
+    </div>
+
     <script src="app.js"></script>
 </body>
 </html>
