@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="hsl(0,10%,11%)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .bg { fill: hsl(0,8%,97%); stroke: none }
+    .sf { fill: hsl(0,6%,94%); stroke: none }
+    .md { fill: hsl(0,5%,89%); stroke: none }
+    .wt { fill: #fff }
+    .rd { fill: hsl(0,100%,31%) }
+    .ik { fill: hsl(0,10%,11%) }
+    .star { fill: hsl(0,100%,31%); stroke: none }
+    .gl { stroke: hsl(0,5%,79%); stroke-width: 3 }
+    .wl { stroke: #fff; stroke-width: 3 }
+    .rl { stroke: hsl(0,100%,31%); stroke-width: 4 }
+  </style>
+
+  <rect class="bg" width="400" height="300"/>
+  <circle class="sf" cx="200" cy="152" r="126"/>
+
+  <!-- phone -->
+  <rect class="wt" x="132" y="24" width="136" height="252" rx="26"/>
+  <rect class="bg" x="142" y="50" width="116" height="206" rx="12"/>
+  <rect class="ik" x="184" y="34" width="32" height="6" rx="3" stroke="none"/>
+
+  <!-- chat header -->
+  <circle class="rd" cx="160" cy="70" r="9"/>
+  <path class="gl" d="M176 66H214M176 75H198"/>
+
+  <!-- bubbles -->
+  <rect class="wt" x="152" y="92" width="72" height="30" rx="11"/>
+  <path class="gl" d="M162 103H200M162 111H186"/>
+  <rect class="rd" x="174" y="132" width="76" height="34" rx="11"/>
+  <path class="wl" d="M184 144H228M184 154H210"/>
+  <rect class="wt" x="152" y="176" width="88" height="42" rx="11"/>
+  <path class="star" d="M168 184Q169 190 175 192Q169 194 168 200Q167 194 161 192Q167 190 168 184Z"/>
+  <path class="gl" d="M184 190H222M184 202H210"/>
+
+  <!-- input bar -->
+  <rect class="wt" x="152" y="228" width="92" height="20" rx="10"/>
+  <circle class="rd" cx="232" cy="238" r="7"/>
+  <path d="M229 238H235M232.5 235L235.5 238L232.5 241" stroke="#fff" stroke-width="1.5"/>
+
+  <!-- AI panel -->
+  <rect class="md" x="256" y="94" width="112" height="90" rx="14"/>
+  <rect class="wt" x="250" y="88" width="112" height="90" rx="14"/>
+  <path class="star" d="M268 97Q269.6 104.4 277 106Q269.6 107.6 268 115Q266.4 107.6 259 106Q266.4 104.4 268 97Z"/>
+  <path d="M286 106H336" stroke-width="3"/>
+  <path class="gl" d="M264 128H346M264 140H330"/>
+  <rect class="rd" x="264" y="152" width="52" height="16" rx="8"/>
+  <path class="wl" d="M276 160H304" stroke-width="2"/>
+
+  <!-- voice card -->
+  <rect class="md" x="45" y="87" width="74" height="46" rx="12"/>
+  <rect class="wt" x="40" y="82" width="74" height="46" rx="12"/>
+  <path d="M54 102V108M63 96V114M72 92V118M90 98V112M99 101V109" stroke-width="4"/>
+  <path class="rl" d="M81 94V116"/>
+
+  <!-- progress badge -->
+  <circle class="wt" cx="82" cy="196" r="24"/>
+  <path d="M70 196L79 205L95 187" stroke="hsl(0,100%,31%)" stroke-width="4"/>
+
+  <!-- sparkles -->
+  <path class="star" d="M338 42Q339.4 48.6 346 50Q339.4 51.4 338 58Q336.6 51.4 330 50Q336.6 48.6 338 42Z"/>
+  <path class="wt" d="M352 214Q353.4 220.6 360 222Q353.4 223.4 352 230Q350.6 223.4 344 222Q350.6 220.6 352 214Z"/>
+  <circle class="rd" cx="52" cy="248" r="4" stroke="none"/>
+  <circle class="wt" cx="330" cy="248" r="5"/>
+</svg>

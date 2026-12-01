@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 484" fill="none" stroke="hsl(0,10%,11%)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .bg    { fill: hsl(0,100%,96%); stroke: none }
+    .halo  { fill: hsl(0,100%,92%); stroke: none }
+    .wt    { fill: #fff }
+    .rd    { fill: hsl(0,100%,31%) }
+    .ik    { fill: hsl(0,10%,11%) }
+    .gy    { fill: hsl(0,6%,94%) }
+    .md    { fill: hsl(0,5%,89%) }
+    .dot   { fill: hsl(0,10%,11%); stroke: none }
+    .cheek { fill: hsl(0,90%,71%); stroke: none; opacity: .45 }
+    .spark { fill: hsl(0,100%,31%); stroke: none }
+    .sparkl{ fill: hsl(0,84%,84%); stroke: none }
+    .band  { stroke-width: 11 }
+    .bandr { stroke: hsl(0,100%,31%); stroke-width: 7 }
+    .thin  { stroke-width: 1.6 }
+  </style>
+
+  <rect class="bg" width="440" height="484"/>
+  <circle class="halo" cx="220" cy="238" r="184"/>
+
+  <!-- sparkles -->
+  <path class="spark" transform="translate(262 60)" d="M0 -15Q0 0 15 0Q0 0 0 15Q0 0 -15 0Q0 0 0 -15Z"/>
+  <path class="sparkl" transform="translate(372 92)" d="M0 -10Q0 0 10 0Q0 0 0 10Q0 0 -10 0Q0 0 0 -10Z"/>
+  <path class="sparkl" transform="translate(64 168)" d="M0 -11Q0 0 11 0Q0 0 0 11Q0 0 -11 0Q0 0 0 -11Z"/>
+  <circle class="dot" cx="186" cy="52" r="3" style="fill:hsl(0,84%,84%)"/>
+  <circle class="dot" cx="404" cy="152" r="3.5" style="fill:hsl(0,84%,84%)"/>
+
+  <g transform="translate(-56 -58) scale(1.18)">
+  <!-- dad (behind) -->
+  <circle class="wt" cx="250" cy="202" r="8"/>
+  <circle class="wt" cx="330" cy="202" r="8"/>
+  <rect class="wt" x="278" y="226" width="24" height="44" rx="9"/>
+  <path class="ik" d="M192 410V336Q192 272 254 266L326 266Q388 272 388 336V410Z"/>
+  <path class="wt" d="M268 265Q290 300 312 265Z"/>
+  <circle class="wt" cx="290" cy="198" r="41"/>
+  <path class="ik" d="M250 192Q244 152 290 150Q336 152 330 192Q322 172 290 170Q258 172 250 192Z"/>
+  <path class="ik" d="M251 206Q252 250 290 254Q328 250 329 206Q322 226 306 228Q290 222 274 228Q258 226 251 206Z"/>
+  <path d="M278 238Q290 247 302 238" stroke="#fff" stroke-width="2.4"/>
+  <circle cx="272" cy="200" r="12"/>
+  <circle cx="308" cy="200" r="12"/>
+  <path d="M284 199Q290 195 296 199M260 199L252 197M320 199L328 197" class="thin"/>
+  <circle class="dot" cx="272" cy="201" r="2.4"/>
+  <circle class="dot" cx="308" cy="201" r="2.4"/>
+  <path d="M264 184Q272 180 280 184M300 184Q308 180 316 184" class="thin"/>
+  <path d="M290 206Q285 218 293 219" class="thin"/>
+
+  <!-- boy (front) -->
+  <rect class="wt" x="160" y="274" width="20" height="32" rx="8"/>
+  <path class="rd" d="M110 410V356Q110 308 158 304L182 304Q230 308 230 356V410Z"/>
+  <path class="wt" d="M154 303Q170 324 186 303Z"/>
+  <circle class="wt" cx="170" cy="246" r="36"/>
+  <path class="ik" d="M133 246Q126 204 170 203Q214 204 207 246Q200 228 186 228Q176 216 154 224Q140 228 133 246Z"/>
+  <circle class="dot" cx="159" cy="249" r="2.4"/>
+  <circle class="dot" cx="181" cy="249" r="2.4"/>
+  <path d="M152 240Q159 236 166 240M174 240Q181 236 188 240" class="thin"/>
+  <path d="M170 252Q167 259 172 260" class="thin"/>
+  <path d="M158 262Q170 274 182 262"/>
+  <circle class="cheek" cx="149" cy="260" r="6"/>
+  <circle class="cheek" cx="191" cy="260" r="6"/>
+  <!-- headset -->
+  <path class="band" d="M131 240Q126 197 170 197Q214 197 209 240"/>
+  <path class="bandr" d="M131 240Q126 197 170 197Q214 197 209 240"/>
+  <rect class="rd" x="123" y="230" width="17" height="34" rx="8.5"/>
+  <rect class="rd" x="200" y="230" width="17" height="34" rx="8.5"/>
+  <path d="M131 264Q128 288 152 277"/>
+  <circle class="ik" cx="154" cy="276" r="4.2"/>
+
+  <!-- dad's hand on his shoulder -->
+  <path class="wt" d="M198 314Q194 302 203 300Q208 299 211 303L214 299Q220 295 226 299Q236 296 239 306Q242 318 232 324Q218 330 204 324Q199 321 198 314Z"/>
+  <path d="M215 306V316M223 305V318M231 307V317" class="thin"/>
+
+  <!-- table -->
+  <rect class="gy" x="-10" y="400" width="460" height="100" rx="18"/>
+
+  <!-- books -->
+  <rect class="rd" x="56" y="386" width="56" height="14" rx="3"/>
+  <rect class="wt" x="62" y="372" width="44" height="14" rx="3"/>
+  <path d="M69 379H99" class="thin"/>
+
+  <!-- laptop, seen from behind -->
+  <rect class="md" x="138" y="334" width="168" height="68" rx="10"/>
+  <circle class="rd" cx="222" cy="368" r="9"/>
+  <rect class="wt" x="124" y="398" width="196" height="12" rx="6"/>
+  </g>
+</svg>

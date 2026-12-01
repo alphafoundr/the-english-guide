@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="hsl(0,10%,11%)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .bg { fill: hsl(0,8%,97%); stroke: none }
+    .sf { fill: hsl(0,6%,94%); stroke: none }
+    .md { fill: hsl(0,5%,89%) }
+    .ground { fill: hsl(0,5%,89%); stroke: none }
+    .cloud { fill: #fff; stroke: none }
+    .wt { fill: #fff }
+    .rd { fill: hsl(0,100%,31%) }
+    .ik { fill: hsl(0,10%,11%) }
+    .gl { stroke: hsl(0,5%,79%); stroke-width: 3 }
+    .route { stroke: hsl(0,10%,11%); stroke-width: 3.5; stroke-dasharray: 0.1 9 }
+  </style>
+
+  <rect class="bg" width="400" height="300"/>
+  <circle class="sf" cx="292" cy="92" r="62"/>
+
+  <!-- clouds -->
+  <g class="cloud">
+    <rect x="60" y="62" width="88" height="20" rx="10"/>
+    <circle cx="92" cy="60" r="14"/>
+    <circle cx="118" cy="56" r="12"/>
+    <rect x="24" y="122" width="56" height="16" rx="8"/>
+    <circle cx="44" cy="121" r="9"/>
+    <circle cx="60" cy="118" r="8"/>
+  </g>
+
+  <!-- ground -->
+  <rect class="ground" y="268" width="400" height="32"/>
+
+  <!-- clock tower -->
+  <rect class="md" x="152" y="150" width="28" height="118"/>
+  <path class="md" d="M148 150L166 112L184 150Z"/>
+  <path d="M166 112V98"/>
+  <circle class="wt" cx="166" cy="172" r="10"/>
+  <path d="M166 172V166M166 172L171 174" stroke-width="1.5"/>
+  <rect class="md" x="180" y="214" width="38" height="54"/>
+  <rect class="wt" x="188" y="228" width="6" height="14" rx="3"/>
+  <rect class="wt" x="198" y="228" width="6" height="14" rx="3"/>
+  <rect class="wt" x="208" y="228" width="6" height="14" rx="3"/>
+
+  <!-- domed hall -->
+  <rect class="md" x="232" y="230" width="64" height="38"/>
+  <rect class="md" x="246" y="210" width="36" height="20"/>
+  <path class="md" d="M244 210A20 20 0 0 1 284 210Z"/>
+  <path d="M264 190V178"/>
+  <circle class="ik" cx="264" cy="175" r="3.5"/>
+  <path class="wt" d="M256 268V252Q264 242 272 252V268Z"/>
+
+  <!-- lattice tower -->
+  <path class="md" d="M312 268Q332 214 340 176L346 128L352 176Q360 214 380 268Z"/>
+  <path d="M336 216H356M341 184H351"/>
+  <path class="bg" d="M330 268Q346 228 362 268Z"/>
+  <path d="M346 128V112"/>
+
+  <!-- ground line -->
+  <path d="M0 268H400"/>
+
+  <!-- folded map -->
+  <g transform="rotate(-6 70 232)">
+    <path class="wt" d="M24 196L54 186L86 196L116 186V260L86 270L54 260L24 270Z"/>
+    <path d="M54 186V260M86 196V270"/>
+    <rect class="sf" x="30" y="206" width="16" height="12"/>
+    <rect class="sf" x="60" y="200" width="20" height="10"/>
+    <rect class="sf" x="94" y="200" width="16" height="14"/>
+    <rect class="sf" x="60" y="240" width="20" height="14"/>
+    <rect class="sf" x="94" y="238" width="16" height="16"/>
+    <path class="rd" d="M70 236C62 226 60 222 60 218A10 10 0 0 1 80 218C80 222 78 226 70 236Z"/>
+    <circle class="wt" cx="70" cy="218" r="3.5" stroke="none"/>
+  </g>
+
+  <!-- route + plane -->
+  <path class="route" d="M104 186C130 120 200 176 258 126"/>
+  <path class="rd" stroke-width="1.2" transform="translate(292 92) rotate(42) scale(1.7) translate(-20 -21)" d="M20 2c2 0 3 2 3 5v9l14 9v4l-14-4v8l4 4v3l-7-2-7 2v-3l4-4v-8l-14 4v-4l14-9V7c0-3 1-5 3-5z"/>
+</svg>

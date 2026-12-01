@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none" stroke="hsl(0,10%,11%)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .bg { fill: hsl(0,8%,97%); stroke: none }
+    .sf { fill: hsl(0,6%,94%); stroke: none }
+    .md { fill: hsl(0,5%,89%); stroke: none }
+    .wt { fill: #fff }
+    .rd { fill: hsl(0,100%,31%) }
+    .ik { fill: hsl(0,10%,11%) }
+    .dot { fill: hsl(0,10%,11%); stroke: none }
+    .gl { stroke: hsl(0,5%,79%); stroke-width: 3 }
+    .wl { stroke: #fff; stroke-width: 3 }
+  </style>
+
+  <rect class="bg" width="400" height="300"/>
+  <circle class="sf" cx="200" cy="160" r="128"/>
+  <ellipse class="md" cx="200" cy="274" rx="160" ry="9"/>
+
+  <!-- pendant lamp -->
+  <path d="M200 0V30"/>
+  <path class="rd" d="M178 56Q178 30 200 30Q222 30 222 56Z"/>
+
+  <!-- speech bubbles -->
+  <path class="wt" d="M54 30H136Q150 30 150 44V64Q150 78 136 78H92L70 94L72 78H54Q40 78 40 64V44Q40 30 54 30Z"/>
+  <path class="gl" d="M58 48H116M58 61H92"/>
+  <path class="rd" d="M276 30H344Q358 30 358 44V64Q358 78 344 78H328L330 94L308 78H276Q262 78 262 64V44Q262 30 276 30Z"/>
+  <path class="wl" d="M278 48H336M278 61H310"/>
+
+  <!-- left person -->
+  <rect class="wt" x="76" y="138" width="16" height="18" rx="4"/>
+  <path class="rd" d="M44 212V186Q44 152 84 152Q124 152 124 186V212Z"/>
+  <circle class="wt" cx="84" cy="122" r="22"/>
+  <path class="ik" d="M62 120Q60 96 84 96Q108 96 106 120Q98 110 84 110Q70 110 62 120Z"/>
+  <circle class="dot" cx="78" cy="124" r="1.8"/>
+  <circle class="dot" cx="92" cy="124" r="1.8"/>
+  <path d="M80 132Q86 137 92 132"/>
+
+  <!-- right person -->
+  <rect class="wt" x="308" y="138" width="16" height="18" rx="4"/>
+  <path class="ik" d="M276 212V186Q276 152 316 152Q356 152 356 186V212Z"/>
+  <circle class="wt" cx="316" cy="122" r="22"/>
+  <path class="ik" d="M292 124Q288 92 316 92Q344 92 340 124V138Q340 144 334 144V122Q334 108 316 106Q298 108 298 122V144Q292 144 292 138Z"/>
+  <circle class="dot" cx="309" cy="124" r="1.8"/>
+  <circle class="dot" cx="323" cy="124" r="1.8"/>
+  <path d="M310 132Q316 137 322 132"/>
+
+  <!-- table -->
+  <rect class="wt" x="20" y="204" width="360" height="14" rx="7"/>
+  <path d="M52 218V268M348 218V268"/>
+
+  <!-- cups -->
+  <path class="wt" d="M120 186H146V196Q146 204 133 204Q120 204 120 196Z"/>
+  <path d="M146 190Q156 190 156 197Q156 203 146 201"/>
+  <path class="gl" d="M128 176Q124 170 128 164M138 176Q134 170 138 164"/>
+  <path class="wt" d="M254 186H280V196Q280 204 267 204Q254 204 254 196Z"/>
+  <path d="M254 190Q244 190 244 197Q244 203 254 201"/>
+  <path class="gl" d="M262 176Q258 170 262 164M272 176Q268 170 272 164"/>
+
+  <!-- teapot -->
+  <path class="rd" d="M178 184Q164 186 158 170L166 168Q172 178 180 178Z"/>
+  <path d="M222 180Q240 180 238 192Q236 202 221 199"/>
+  <ellipse class="rd" cx="200" cy="188" rx="23" ry="16"/>
+  <path class="wt" d="M187 173Q200 164 213 173Z"/>
+  <circle class="ik" cx="200" cy="164" r="3"/>
+  <path class="gl" d="M158 160Q154 154 158 148"/>
+</svg>
